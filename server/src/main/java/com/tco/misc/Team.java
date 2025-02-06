@@ -12,5 +12,4 @@ public class Team {
     number = "t26";
     mission = "Our team strives to learn and evolve while developing Java applications that deliver cutting-edge, cost-effective solutions.";
   }
-
 }
