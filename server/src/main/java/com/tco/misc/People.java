@@ -35,7 +35,7 @@ public class People extends ArrayList<Person> {
     final String name = "Emma Ho";
     final String netid = "gilberte";
     final String hometown = "Westminster";
-    final String bio = "Team Member bio";
+    final String bio = "Hi, I'm Emma! I am a Computer Science major and I am in my senior year. My favorite programming language is Python, and outside of school I enjoy hiking and spending time outdoors.";
 
     return new Person(name, netid, hometown, bio);
   }
