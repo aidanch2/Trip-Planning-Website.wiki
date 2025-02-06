@@ -32,10 +32,10 @@ public class People extends ArrayList<Person> {
   }
 
   Person person3() {
-    final String name = "Team Member name";
-    final String netid = "Team Member netid";
-    final String hometown = "Team Member Hometown";
-    final String bio = "Team Member bio";
+    final String name = "Emma Ho";
+    final String netid = "gilberte";
+    final String hometown = "Westminster";
+    final String bio = "Hi, I'm Emma! I am a Computer Science major and I am in my senior year. My favorite programming language is Python, and outside of school I enjoy hiking and spending time outdoors.";
 
     return new Person(name, netid, hometown, bio);
   }
