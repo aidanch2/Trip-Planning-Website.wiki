@@ -10,6 +10,6 @@ public class Team {
   public Team() {
     name = "Cup of Java";
     number = "t26";
-    mission = "Our team strives to learn and evolve while developing Java applications that deliver cutting-edge, cost-effective solutions."
+    mission = "Our team strives to learn and evolve while developing Java applications that deliver cutting-edge, cost-effective solutions.";
   }
 }
