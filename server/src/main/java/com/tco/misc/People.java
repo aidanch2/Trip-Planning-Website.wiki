@@ -16,7 +16,7 @@ public class People extends ArrayList<Person> {
   Person person1() {
     final String name = "Aidan Headley";
     final String netid = "Team Member netid";
-    final String hometown = "Team Member Hometown";
+    final String hometown = "Aurora";
     final String bio = "Team Member bio";
 
     return new Person(name, netid, hometown, bio);
