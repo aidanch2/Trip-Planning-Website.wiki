@@ -45,7 +45,7 @@ public class People extends ArrayList<Person> {
     final String name = "Team Member name";
     final String netid = "Team Member netid";
     final String hometown = "Team Member Hometown";
-    final String bio = "Team Member bio";
+    final String bio = "I'm a senior at Colorado State University pursuing a bachelor's degree in Computer Science with a concentration in Artificial Intelligence and Machine Learning, along with a minor in Mathematics (Graduating May 2025). I'm passionate about solving complex problems, designing efficient algorithms, and being part of a new frontier in Computer Science. Outside of ML and CS hobby projects, I like to make music, go to the gym, and travel.";
 
     return new Person(name, netid, hometown, bio);
   }
