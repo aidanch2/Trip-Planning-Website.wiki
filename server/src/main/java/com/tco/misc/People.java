@@ -27,7 +27,7 @@ public class People extends ArrayList<Person> {
     final String name = "Adelle Ferris";
     final String netid = "Team Member netid";
     final String hometown = "Centennial";
-    final String bio = "Team Member bio";
+    final String bio = "Hey I'm Adelle Ferris, I am a dual-major in Computer Science and Finance major and I am in my third year at CSU. My favourite programming language is Java and outside of classes I enjoy being outdoors, working out, cooking, and baking.";
 
     return new Person(name, netid, hometown, bio);
   }
