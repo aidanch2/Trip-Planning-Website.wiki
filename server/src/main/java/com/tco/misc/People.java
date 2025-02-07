@@ -52,7 +52,7 @@ public class People extends ArrayList<Person> {
 
   Person person5() {
     final String name = "Lauren Allen";
-    final String netid = "Team Member netid";
+    final String netid = "laurena0";
     final String hometown = "Team Member Hometown";
     final String bio = "Team Member bio";
 
