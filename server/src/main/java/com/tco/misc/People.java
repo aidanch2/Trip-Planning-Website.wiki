@@ -53,8 +53,8 @@ public class People extends ArrayList<Person> {
   Person person5() {
     final String name = "Lauren Allen";
     final String netid = "laurena0";
-    final String hometown = "Team Member Hometown";
-    final String bio = "Team Member bio";
+    final String hometown = "Alamosa";
+    final String bio = "My name is Lauren Allen. I am a senior at Colorado State University with a Major in Computer Science and focus on AI an Machine Learning. I like python, but I'm stronger in Java. Outside of school I'm building a house by hand, trying not to freeze, and working full-time. You can find me most easily 9pm to 9am";
 
     return new Person(name, netid, hometown, bio);
   }
