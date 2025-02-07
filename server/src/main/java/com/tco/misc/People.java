@@ -53,7 +53,7 @@ public class People extends ArrayList<Person> {
   Person person5() {
     final String name = "Lauren Allen";
     final String netid = "laurena0";
-    final String hometown = "Team Member Hometown";
+    final String hometown = "Alamosa";
     final String bio = "Team Member bio";
 
     return new Person(name, netid, hometown, bio);
