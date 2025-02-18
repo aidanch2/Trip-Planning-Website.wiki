@@ -1,3 +1,5 @@
+package com.tco.Requests
+
 public class DistancesRequest {
     private Places places;
     final Double earthRadius;
