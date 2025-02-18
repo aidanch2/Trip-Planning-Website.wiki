@@ -1,4 +1,4 @@
-package com.tco.Requests
+package com.tco.Requests;
 
 public class DistancesRequest {
     private Places places;
@@ -12,6 +12,11 @@ public class DistancesRequest {
     }
 
     public void buildResponse(){
-        
+        /*
+         * Requires implementation of calculators, Distances, Places class.
+         * 
+         */
+
+         throw new UnsupportedOperationException();
     }
 }
