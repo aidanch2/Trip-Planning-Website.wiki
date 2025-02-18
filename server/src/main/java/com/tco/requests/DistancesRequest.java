@@ -1,12 +1,11 @@
-package com.tco.Requests;
+package com.tco.requests;
 
 public class DistancesRequest {
-    private Places places;
+    //Places needs to be implemented
     final Double earthRadius;
     final String formula;
 
-    public DistancesRequest(Places places, Double earthRadius, String formula){
-        this.places = places;
+    public DistancesRequest(Double earthRadius, String formula){
         this.earthRadius = earthRadius;
         this.formula = formula;
     }
