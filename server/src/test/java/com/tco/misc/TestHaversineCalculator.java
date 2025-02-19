@@ -7,9 +7,9 @@ public class TestHaversineCalculator {
 
     @Test
     void testHaversineCalculatorExists() {
-        HaversineCalculator HaversineCalculator = new HaversineCalculator();
+        HaversineCalculator haversineCalculator = new HaversineCalculator();
 
-        assertNotNull(HaversineCalculator, "HaversineCalculator should exist");
-        assertTrue(HaversineCalculator instanceof DistanceCalculator, "HaversineCalculator should implement DistanceCalculator");
+        assertNotNull(haversineCalculator, "HaversineCalculator should exist");
+        assertTrue(haversineCalculator instanceof DistanceCalculator, "HaversineCalculator should implement DistanceCalculator");
     }
 }
