@@ -1,0 +1,15 @@
+package com.tco.misc;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class TestHaversineCalculator {
+
+    @Test
+    void testHaversineCalculatorExists() {
+        HaversineCalculator haversineCalculator = new HaversineCalculator();
+
+        assertNotNull(haversineCalculator, "HaversineCalculator should exist");
+        assertTrue(haversineCalculator instanceof DistanceCalculator, "HaversineCalculator should implement DistanceCalculator");
+    }
+}
