@@ -12,4 +12,9 @@ public class TestPlace {
     public void placeInitalization() {
         place = new Place("29.1694", "102,5003");
     }
+    
+    @Test
+    public void testPlaceExistance() {
+        assertNotNull(place, "Place should never not exist");
+    }
 }
