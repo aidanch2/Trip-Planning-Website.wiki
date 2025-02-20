@@ -10,7 +10,8 @@ public class Place extends HashMap<String,String> implements GeographicCoordinat
     }
 
     public Double lonRadians() {
-        return 0.0;
+        String lon = this.get("longitude");
+        return lon != null ? Math.toRadians(Double.parseDouble(lon)) : 0.0;
     }
 
     // routine for testing purposes
