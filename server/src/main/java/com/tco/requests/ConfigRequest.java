@@ -14,7 +14,7 @@ public class ConfigRequest extends Request {
     private static final transient Logger log = LoggerFactory.getLogger(ConfigRequest.class);
 
     private List<String> features;
-    private List<String> formulae;
+    //private List<String> formulae; //Initialize once Vincenty is working and we implement the next calc
     private Team team;
     private People people;
 
@@ -38,10 +38,6 @@ public class ConfigRequest extends Request {
     public ConfigRequest() {
         this.requestType = "config";
     }
-    public DistancesRequest() {
-        this.requestType = "distances";
-    }
-
 
     public List<String> getFeatures() {
         return features;
