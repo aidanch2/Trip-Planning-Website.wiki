@@ -1,5 +1,4 @@
 package com.tco.misc;
 
 public interface DistanceCalculator {
-
-}
+    public long between();}
