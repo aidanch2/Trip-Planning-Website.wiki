@@ -1,7 +1,6 @@
 package com.tco.requests; 
 
 import java.util.HashMap;
-import java.lang.Math;
 
 import com.tco.misc.GeographicCoordinator;
 
@@ -15,8 +14,12 @@ public class Place extends HashMap<String,String> implements GeographicCoordinat
     }
 
     // routine for testing purposes
+        // setting up use of lat and lon because the bot was mad it was empty during PR
+    public Place(String lat, String lon) {
+        this.put("latitude", lat);
+        this.put("Longitude", lon);
+    }
 
-    public Place(String lat, String lon) {}
-
-    public Place() {}   // default constructor
+        // default constructor
+    public Place() {}
 }
