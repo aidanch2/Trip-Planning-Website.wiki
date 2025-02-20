@@ -4,7 +4,7 @@ import java.util.HashMap;
 
 import com.tco.misc.GeographicCoordinator;
 
-public class Place extends HashMap<String,String> implements GeographicCoordinator {
+public class Place extends HashMap<String,String> implements GeographicCoordinate {
     public double latRadians() {
         return 0.0;
     }
