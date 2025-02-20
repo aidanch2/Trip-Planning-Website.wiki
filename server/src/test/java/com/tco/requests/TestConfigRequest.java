@@ -31,7 +31,7 @@ public class TestConfigRequest {
     }
     @Test
     @DisplayName("base: Features includes \"distances\"")
-    public void testFeatures(){
+    public void testFeatures2(){
         assertTrue(conf.validFeature("distances"));
     }
 
@@ -49,7 +49,7 @@ public class TestConfigRequest {
         String name = conf.getServerName();
         assertEquals("Team Name", name);
     }
-        */
+        
 
     @Test
     @DisplayName("base: Team number is correct")
@@ -57,7 +57,7 @@ public class TestConfigRequest {
         String teamNumber = conf.getTeamNumber();
         assertEquals("t26", teamNumber);
     }
-/*    @Test
+    @Test
     @DisplayName("base: Mission statement is correct")
     public void testMissionStatement() {
         String missionStatement = conf.getMissionStatement();
