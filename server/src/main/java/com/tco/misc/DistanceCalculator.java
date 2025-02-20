@@ -1,4 +1,4 @@
 package com.tco.misc;
 
 public interface DistanceCalculator {
-    public long between();}
+    public long between(GeographicCoordinate from);}
