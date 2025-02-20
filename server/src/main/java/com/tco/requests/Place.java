@@ -6,11 +6,13 @@ import com.tco.misc.GeographicCoordinate;
 
 public class Place extends HashMap<String,String> implements GeographicCoordinate {
     public Double latRadians() {
-        return 0.0;
+        String lat = this.get("latitude");
+        return lat != null ? Math.toRadians(Double.parseDouble(lat)) : 0.0;
     }
 
     public Double lonRadians() {
-        return 0.0;
+        String lon = this.get("longitude");
+        return lon != null ? Math.toRadians(Double.parseDouble(lon)) : 0.0;
     }
 
     // routine for testing purposes
