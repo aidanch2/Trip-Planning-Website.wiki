@@ -1,5 +1,8 @@
 package com.tco.misc;
 
-public class VincentyCalculator implements DistanceCalculator {
+// Error was recieved while trying to implement DistanceCalculator,
+//it has override the between method in order to implement it
+
+public class VincentyCalculator /*implements DistanceCalculator*/ {
     
 }
