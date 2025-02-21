@@ -19,4 +19,20 @@ public class DistancesRequest {
 
          throw new UnsupportedOperationException();
     }
+
+    public getearthRadius(){
+        return earthRadius;
+    }
+
+    public getformula(){
+        return formula;
+    }
+
+    public getdistances(){
+        return distances;
+    }
+
+    public getPlaces(){
+        return places;
+    }
 }
