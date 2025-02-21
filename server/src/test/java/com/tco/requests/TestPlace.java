@@ -10,10 +10,11 @@ public class TestPlace {
 
     @BeforeEach
     public void placeInitalization() {
-        place = new Place("29.1694", "102,5003");
+        place = new Place("29.1694", "102.5003");
     }
     
     @Test
+    @DisplayName("adelleva testing Place Class existence")
     public void testPlaceExistance() {
         assertNotNull(place, "Place should never not exist");
     }

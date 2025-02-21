@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestHaversineCalculator {
 
     @Test
+    @DisplayName("adelleva testing HaversineCalculator Class existence")
     void testHaversineCalculatorExists() {
         HaversineCalculator haversineCalculator = new HaversineCalculator();
 
