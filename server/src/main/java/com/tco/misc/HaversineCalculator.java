@@ -4,10 +4,7 @@ public class HaversineCalculator implements DistanceCalculator {
 
     public HaversineCalculator() {} 
     private double calcInnerSum(double deltaLat, double deltaLon, double lat1, double lat2){
-        double sum = Math.sin(deltaLat/2) * Math.sin(deltaLat/2) +
-        Math.cos(lat1) * Math.cos(lat2) *
-        Math.sin(deltaLon/2) * Math.sin(deltaLon/2);
-        return sum;
+        return Math.sin(deltaLat/2) * Math.sin(deltaLat/2) + Math.cos(lat1) * Math.cos(lat2) * Math.sin(deltaLon/2) * Math.sin(deltaLon/2);
     }
     @Override
     public long between(GeographicCoordinate from, GeographicCoordinate to, double earthRadius) {

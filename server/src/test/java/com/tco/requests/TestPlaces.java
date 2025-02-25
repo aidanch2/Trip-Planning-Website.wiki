@@ -11,21 +11,21 @@ public class TestPlaces {
 
     @Test
     @DisplayName("edwardd: testing adding places to Places object")
-    void addPlace() {
+    public void testPlaces() {
         Place geo1 = new Place("47.4979", "19.0402");
         Place geo2 = new Place("-34.9055", "-56.1851");
-        Places places_ArrayList = new Places();
+        Places places = new Places();
     
-        places_ArrayList.add(geo1);
-        places_ArrayList.add(geo2);
+        places.add(geo1);
+        places.add(geo2);
         
         // Get the first place (geo1)
-        Place retrievedGeo1 = places_ArrayList.get(0);
+        Place retrievedGeo1 = places.get(0);
         String geo1Lat = retrievedGeo1.get("latitude");
         String geo1Lon = retrievedGeo1.get("longitude");
         
         // Get the second place (geo2)
-        Place retrievedGeo2 = places_ArrayList.get(1);
+        Place retrievedGeo2 = places.get(1);
         String geo2Lat = retrievedGeo2.get("latitude");
         String geo2Lon = retrievedGeo2.get("longitude");
         
