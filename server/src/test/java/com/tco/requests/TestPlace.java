@@ -20,4 +20,14 @@ public class TestPlace {
     public void testPlaceExistance() {
         assertNotNull(place, "Place should never not exist");
     }
+
+    @Test
+    @DisplayName("edwardd: testing the string to double")
+    void testStringToDouble(){
+        Double longitudeCoordinates = place.lonRadians();
+        Double latitudeCoordinates = place.latRadians();
+
+        assertEquals(longitudeCoordinates, 1.7889, 0.0001);
+        assertEquals(latitudeCoordinates, 0.5091, 0.0001);
+    }
 }
