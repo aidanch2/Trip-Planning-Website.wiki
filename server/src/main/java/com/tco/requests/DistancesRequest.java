@@ -1,22 +1,63 @@
 package com.tco.requests;
 
-public class DistancesRequest {
-    //Places needs to be implemented
+import com.tco.misc.DistanceCalculator;
+import com.tco.misc.HaversineCalculator;
+import com.tco.misc.VincentyCalculator;
+import com.tco.misc.BadRequestException;
+
+public class DistancesRequest extends Request {
     private Double earthRadius;
-    private String formula;
-    private Distances distances;
+    String formula;
+    Distances distances;
     private Places places;
-    public DistancesRequest(Double earthRadius, String formula){
+        
+    public DistancesRequest(Double earthRadius, String formula, Places places, String requestType) {
         this.earthRadius = earthRadius;
         this.formula = formula;
+        this.places = places;
+        this.requestType = requestType;
     }
 
-    public void buildResponse(){
-        /*
-         * Requires implementation of calculators, Distances, Places class.
-         * 
-         */
-
-         throw new UnsupportedOperationException();
+    @Override
+    public void buildResponse() throws BadRequestException {
+        distances = new Distances();
+        if (places != null && places.size() >= 2) {
+            DistanceCalculator calculator = selectCalculator(formula);
+            calculateDistancesBetweenPlaces(calculator);
+            addReturnDistance(calculator);
+        }
     }
+    
+    public DistanceCalculator selectCalculator(String formula) {
+        DistanceCalculator calculator;
+        if (formula == "haversine") {
+            calculator = new HaversineCalculator();
+        } else if(formula == "vincenty") {
+            calculator = new VincentyCalculator(); 
+        } else{
+            calculator = new VincentyCalculator();
+        }
+        return calculator;
+    }
+
+    private long calculateDistance(Place from, Place to, DistanceCalculator calculator) {
+        return calculator.between(from, to, earthRadius);
+    }
+
+    private void calculateDistancesBetweenPlaces(DistanceCalculator calculator) {
+        for (int i = 0; i < places.size() - 1; i++) {
+            distances.add(calculateDistance(places.get(i), places.get(i + 1), calculator));
+        }
+    }
+    
+    private void addReturnDistance(DistanceCalculator calculator) {
+        if (places.size() > 2) {
+            distances.add(calculateDistance(
+                places.get(places.size() - 1), 
+                places.get(0), 
+                calculator
+            ));
+        }
+    }
+
 }
