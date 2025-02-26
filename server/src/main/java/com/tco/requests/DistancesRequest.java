@@ -30,9 +30,9 @@ public class DistancesRequest extends Request {
     
     public DistanceCalculator selectCalculator(String formula) {
         DistanceCalculator calculator;
-        if (formula.equal("haversine")) {
+        if (formula.equals("haversine")) {
             calculator = new HaversineCalculator();
-        } else if(formula.equal("vincenty")) {
+        } else if(formula.equals("vincenty")) {
             calculator = new VincentyCalculator(); 
         } else{
             calculator = new VincentyCalculator();
