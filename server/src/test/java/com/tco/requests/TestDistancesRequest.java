@@ -21,6 +21,8 @@ public class TestDistancesRequest {
         places.add(new Place("40.498034", "-107.293353"));
         places.add(new Place("-28.758788", "-57.105128"));
 
+        String haversine = "haversine";
+
     }
 
     @Test
@@ -28,7 +30,7 @@ public class TestDistancesRequest {
     public void testBuildResponseWithTwoPlaces() throws BadRequestException{
 
         Double earthRadius = 7543.0;
-        request = new DistancesRequest(earthRadius, "haversine", places, "distance");
+        request = new DistancesRequest(earthRadius, haversine, places, "distance");
         
         request.buildResponse();
         
@@ -43,7 +45,7 @@ public class TestDistancesRequest {
     public void testBuildResponseWithOnePlace() throws BadRequestException{
         places.remove(1);
         Double earthRadius = 7543.0;
-        request = new DistancesRequest(earthRadius, "haversine", places, "distance");
+        request = new DistancesRequest(earthRadius, haversine, places, "distance");
         
         request.buildResponse();
 
@@ -72,7 +74,7 @@ public class TestDistancesRequest {
         places.add(new Place("43.959803", "11.732803"));
 
         Double earthRadius = 7543.0;
-        request = new DistancesRequest(earthRadius, "haversine", places, "distance");
+        request = new DistancesRequest(earthRadius, haversine, places, "distance");
         
         request.buildResponse();
         
@@ -82,5 +84,5 @@ public class TestDistancesRequest {
         assertEquals(10443L, distances.get(3));
     }
     
-    
+
 }
