@@ -23,9 +23,20 @@ public class TestDistances {
     @Test
     @DisplayName("adelleva: Testing when there is only a single distance added")
     public void testSingularDistance() {
-        distances.add(10328L) {
+        distances.add(10328L)
         assertEquals(1, distances.size());
         assertEquals(10328L, distances.total());
-        }
+    }
+
+    @Test
+    @DisplayName("adelleva: Testing with numerous distances")
+    public void testNumerousDistances() {
+        distances.add(10328L);
+        distances.add(204L);
+        distances.add(11L);
+        distances.add(3L);
+        distances.add(181292L);
+        assertEquals(5, distances.size());
+        assertEquals(191838L, distances.total());
     }
 }
