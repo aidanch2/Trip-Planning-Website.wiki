@@ -10,15 +10,22 @@ public class TestDistances {
 
     @Test
     @DisplayName("adelleva: Testing a distance when it appears as 0")
-    void zeroDistance {
+    public void testZeroDistance() {
         assertEquals(0L, distances.total(), "The distances selected have produced a sum of 0.");
     }
 
     @Test
     @DisplayName("adelleva: Testing when there is no distance")
-    void emptyDistance {
+    public void testEmptyDistance() {
         assertEquals(0, distances.size(), "No distances have been selected, the list is empty.")
     }
 
-    
+    @Test
+    @DisplayName("adelleva: Testing when there is only a single distance added")
+    public void testSingularDistance() {
+        distances.add(10328L) {
+        assertEquals(1, distances.size());
+        assertEquals(10328L, distances.total());
+        }
+    }
 }
