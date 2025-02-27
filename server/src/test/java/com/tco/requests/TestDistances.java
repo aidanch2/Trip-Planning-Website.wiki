@@ -17,13 +17,13 @@ public class TestDistances {
     @Test
     @DisplayName("adelleva: Testing when there is no distance")
     public void testEmptyDistance() {
-        assertEquals(0, distances.size(), "No distances have been selected, the list is empty.")
+        assertEquals(0, distances.size(), "No distances have been selected, the list is empty.");
     }
 
     @Test
     @DisplayName("adelleva: Testing when there is only a single distance added")
     public void testSingularDistance() {
-        distances.add(10328L)
+        distances.add(10328L);
         assertEquals(1, distances.size());
         assertEquals(10328L, distances.total());
     }
