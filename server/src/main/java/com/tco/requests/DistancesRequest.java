@@ -3,6 +3,7 @@ package com.tco.requests;
 import com.tco.misc.DistanceCalculator;
 import com.tco.misc.HaversineCalculator;
 import com.tco.misc.VincentyCalculator;
+import com.tco.misc.CosinesCalculator;
 import com.tco.misc.BadRequestException;
 
 public class DistancesRequest extends Request {
@@ -34,7 +35,10 @@ public class DistancesRequest extends Request {
             calculator = new HaversineCalculator();
         } else if(formula.equals("vincenty")) {
             calculator = new VincentyCalculator(); 
-        } else{
+        }  else if (formula.equals("cosines")){
+            calculator = new CosinesCalculator();
+        } 
+        else{
             calculator = new VincentyCalculator();
         }
         return calculator;

@@ -1,6 +1,7 @@
 package com.tco.requests;
 import com.tco.misc.DistanceCalculator;
 import com.tco.misc.VincentyCalculator;
+import com.tco.misc.CosinesCalculator;
 import com.tco.misc.BadRequestException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
@@ -80,6 +81,17 @@ public class TestDistancesRequest {
         assertEquals(4, distances.size());
         
         assertEquals(10443L, distances.get(3));
+    }
+
+    @Test
+    @DisplayName("laurena0: test the selectCalculator method with cosines")
+    public void testSelectCalculatorCosines() throws BadRequestException {
+        Double earthRadius = 7543.0;
+        String formula = "cosines";
+        request = new DistancesRequest(earthRadius, formula, places, "distance");
+        
+        DistanceCalculator selectedCalculator = request.selectCalculator(formula);
+        assertTrue(selectedCalculator instanceof CosinesCalculator, "The formula cosines should be the calculator created");
     }
     
 
