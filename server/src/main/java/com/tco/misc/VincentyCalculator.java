@@ -3,6 +3,8 @@ import java.lang.Math;
 // Error was recieved while trying to implement DistanceCalculator,
 //it has override the between method in order to implement it
 
+// Help from Tyler Mccuistion of t42 with the Vincenty Calculator as we hit a roadblock on it
+
 public class VincentyCalculator implements DistanceCalculator {
     public VincentyCalculator(){}
 
