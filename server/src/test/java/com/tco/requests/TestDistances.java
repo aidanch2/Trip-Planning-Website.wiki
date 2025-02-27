@@ -1,4 +1,5 @@
 package com.tco.requests;
+import com.tco.requests.Distances;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.DisplayName;
