@@ -16,7 +16,7 @@ public class TestPlace {
     }
     
     @Test
-    @DisplayName("adelleva testing Place Class existence")
+    @DisplayName("adelleva: Testing Place Class existence")
     public void testPlaceExistance() {
         assertNotNull(place, "Place should never not exist");
     }
