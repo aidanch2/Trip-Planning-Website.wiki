@@ -21,14 +21,14 @@ public class TestCosinesCalculator {
 
     @Test
     @DisplayName("laurena0 : testing distance from between for 0 distance")
-    void TestCosinesCalculatorMin(){
+    void testCosinesCalculatorMin(){
         long distance = testCalculator.between(newYork,newYork,earthRadius);
         assertEquals(0L,distance);
     }
 
     @Test
     @DisplayName("laurena0 : testing distance from between for NY to Sydney")
-    void TestCosinesCalculator(){
+    void testCosinesCalculatorBetween(){
         
         long distance = testCalculator.between(newYork,sydney,earthRadius);
         assertEquals(distanceNYSydney, distance);
