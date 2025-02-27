@@ -8,7 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 public class TestHaversineCalculator {
 
     @Test
-    @DisplayName("adelleva testing HaversineCalculator Class existence")
+    @DisplayName("adelleva: Testing HaversineCalculator Class existence")
     void testHaversineCalculatorExists() {
         HaversineCalculator haversineCalculator = new HaversineCalculator();
 
