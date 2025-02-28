@@ -105,3 +105,4 @@ public final class MicroServer {
         return (keystoreFile != null && keystorePassword != null);
     }
 }
+
