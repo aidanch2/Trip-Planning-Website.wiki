@@ -3,6 +3,7 @@ package com.tco.server;
 import com.tco.misc.BadRequestException;
 import com.tco.misc.JSONValidator;
 import com.tco.requests.ConfigRequest;
+import com.tco.requests.DistancesRequest;
 import com.tco.requests.Request;
 
 import java.io.IOException;
