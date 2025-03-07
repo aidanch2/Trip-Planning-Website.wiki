@@ -22,24 +22,31 @@ public class DistancesRequest extends Request {
     @Override
     public void buildResponse() throws BadRequestException {
         distances = new Distances();
-        if (places != null && places.size() >= 2) {
+
+        if (places.isEmpty()) {
+            throw new BadRequestException();
+        } else if(places.size() == 1) {
+            distances.add(0L);
+        } else if (places.size() >= 2) {
             DistanceCalculator calculator = selectCalculator(formula);
             calculateDistancesBetweenPlaces(calculator);
             addReturnDistance(calculator);
         }
     }
     
-    public DistanceCalculator selectCalculator(String formula) {
+    public DistanceCalculator selectCalculator(String formula) throws BadRequestException {
         DistanceCalculator calculator;
-        if (formula.equals("haversine")) {
+
+        String selectedFormula = (formula == null) ? "vincenty" : formula.toLowerCase();
+
+        if (selectedFormula.equals("haversine")) {
             calculator = new HaversineCalculator();
-        } else if(formula.equals("vincenty")) {
+        } else if(selectedFormula.equals("vincenty")) {
             calculator = new VincentyCalculator(); 
-        }  else if (formula.equals("cosines")){
+        }  else if (selectedFormula.equals("cosines")) {
             calculator = new CosinesCalculator();
-        } 
-        else{
-            calculator = new VincentyCalculator();
+        } else {
+            throw new BadRequestException();
         }
         return calculator;
     }
@@ -55,13 +62,11 @@ public class DistancesRequest extends Request {
     }
     
     private void addReturnDistance(DistanceCalculator calculator) {
-        if (places.size() > 2) {
-            distances.add(calculateDistance(
-                places.get(places.size() - 1), 
-                places.get(0), 
-                calculator
-            ));
-        }
+        distances.add(calculateDistance(
+            places.get(places.size() - 1), 
+            places.get(0), 
+            calculator
+        ));
     }
 
 }
