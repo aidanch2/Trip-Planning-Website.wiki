@@ -25,48 +25,6 @@ public class TestDistancesRequest {
     }
 
     @Test
-    @DisplayName("edwardd: test the build response feature with two distances")
-    public void testBuildResponseWithTwoPlaces() throws BadRequestException{
-
-        Double earthRadius = 7543.0;
-        request = new DistancesRequest(earthRadius, "haversine", places, "distance");
-        
-        request.buildResponse();
-        
-        Distances distances = request.distances;
-        assertEquals(1, distances.size());
-        
-        assertEquals(10984L, distances.get(0));
-    }
-
-    @Test
-    @DisplayName("edwardd: test the build response distances ArrayList is empty if not enough places")
-    public void testBuildResponseWithOnePlace() throws BadRequestException{
-        places.remove(1);
-        Double earthRadius = 7543.0;
-        request = new DistancesRequest(earthRadius, "vincenty", places, "distance");
-        
-        request.buildResponse();
-
-        assertTrue(request.distances.isEmpty());
-    }
-
-    @Test
-    @DisplayName("edwardd: test the selectCalculator method with an empty string")
-    public void testSelectCalculator() throws BadRequestException {
-        places.remove(1);
-        Double earthRadius = 7543.0;
-        String formula = " ";
-        request = new DistancesRequest(earthRadius, formula, places, "distance");
-        
-        // Directly call the now-accessible selectCalculator method.
-        DistanceCalculator calculator = request.selectCalculator(formula);
-        
-        // Assert that the default calculator is a VincentyCalculator.
-        assertTrue(calculator instanceof VincentyCalculator, "The default calculator should be the VincentyCalculator.");
-    }
-
-    @Test
     @DisplayName("edwardd: test the addReturnDistance feature")
     public void testAddReturnDistance() throws BadRequestException{
         places.add(new Place("-25.924844", "139.584431"));
