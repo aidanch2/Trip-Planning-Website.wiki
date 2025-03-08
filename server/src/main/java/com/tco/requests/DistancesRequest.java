@@ -6,6 +6,8 @@ import com.tco.misc.VincentyCalculator;
 import com.tco.misc.CosinesCalculator;
 import com.tco.misc.BadRequestException;
 
+// Refactored our implementation of distances by chatting with t27. 
+
 public class DistancesRequest extends Request {
     private Double earthRadius;
     String formula;
