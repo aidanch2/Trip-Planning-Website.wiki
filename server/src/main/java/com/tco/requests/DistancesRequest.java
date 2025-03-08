@@ -26,7 +26,7 @@ public class DistancesRequest extends Request {
         distances = new Distances();
 
         if (places.isEmpty()) {
-            throw new BadRequestException();
+            distances = new Distances();
         } else if(places.size() == 1) {
             distances.add(0L);
         } else if (places.size() >= 2) {
