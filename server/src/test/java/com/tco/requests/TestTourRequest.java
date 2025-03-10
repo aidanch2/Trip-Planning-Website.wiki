@@ -9,7 +9,7 @@ public class TestTourRequest {
     
     @Test
     @DisplayName("aidanch2 testing TourRequest Class existence")
-    public void TourRequestClassExists() {
+    public void tourRequestClassExists() {
         try{
         Class.forName("com.tco.requests.TourRequest");
         } catch(ClassNotFoundException e){
