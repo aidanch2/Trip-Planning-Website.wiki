@@ -10,8 +10,8 @@ import com.tco.misc.BadRequestException;
 
 public class DistancesRequest extends Request {
     private Double earthRadius;
-    String formula;
-    Distances distances;
+    private String formula;
+    private Distances distances;
     private Places places;
         
     public DistancesRequest(Double earthRadius, String formula, Places places, String requestType) {
