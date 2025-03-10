@@ -9,12 +9,12 @@ import com.tco.misc.BadRequestException;
 // Refactored our implementation of distances by chatting with t27. 
 
 public class DistancesRequest extends Request {
-    private Double earthRadius;
+    private double earthRadius;
     protected String formula;
     protected Distances distances;
     private Places places;
 
-    public DistancesRequest(Double earthRadius, String formula, Places places, String requestType) {
+    public DistancesRequest(double earthRadius, String formula, Places places, String requestType) {
         this.earthRadius = earthRadius;
         this.formula = formula;
         this.places = places;
