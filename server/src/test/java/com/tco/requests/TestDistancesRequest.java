@@ -30,7 +30,7 @@ public class TestDistancesRequest {
         places.add(new Place("-25.924844", "139.584431"));
         places.add(new Place("43.959803", "11.732803"));
 
-        Double earthRadius = 7543.0;
+        double earthRadius = 7543.0;
         request = new DistancesRequest(earthRadius, "haversine", places, "distance");
         
         request.buildResponse();
@@ -44,7 +44,7 @@ public class TestDistancesRequest {
     @Test
     @DisplayName("laurena0: test the selectCalculator method with cosines")
     public void testSelectCalculatorCosines() throws BadRequestException {
-        Double earthRadius = 7543.0;
+        double earthRadius = 7543.0;
         String formula = "cosines";
         request = new DistancesRequest(earthRadius, formula, places, "distance");
         
