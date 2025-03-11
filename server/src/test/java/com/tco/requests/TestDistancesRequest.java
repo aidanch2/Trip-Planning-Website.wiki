@@ -52,5 +52,19 @@ public class TestDistancesRequest {
         assertTrue(selectedCalculator instanceof CosinesCalculator, "The formula cosines should be the calculator created");
     }
     
+    @Test
+    @DisplayName("edwardd: test the build response feature with two distances")
+    public void testBuildResponseWithTwoPlaces() throws BadRequestException{
+
+        Double earthRadius = 7543.0;
+        request = new DistancesRequest(earthRadius, "haversine", places, "distance");
+        
+        request.buildResponse();
+        
+        Distances distances = request.distances;
+        assertEquals(2, distances.size());
+        
+        assertEquals(10984L, distances.get(0));
+    }
 
 }
