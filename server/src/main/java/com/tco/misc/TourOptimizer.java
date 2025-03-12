@@ -2,10 +2,10 @@ package com.tco.misc;
 import com.tco.requests.Places;
 
 public abstract class TourOptimizer {
-    Places places;
-    double earthRadius;
-    String formula;
-    double response;
+   protected Places places;
+   protected double earthRadius;
+   protected String formula;
+   protected double response;
     public TourOptimizer(Places places, Double earthRadius, String formula, Double response){
         this.places = places;
         this.earthRadius = earthRadius;
@@ -17,6 +17,5 @@ public abstract class TourOptimizer {
         throw new UnsupportedOperationException("method is not implemented yet");
     }
     public void improve(){
-        return;
     }
 }
