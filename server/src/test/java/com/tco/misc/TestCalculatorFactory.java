@@ -37,6 +37,13 @@ public class TestCalculatorFactory {
         assertNotNull(calculator, "Calculators should not be null");
     }
     @Test
+    @DisplayName("gilberte: test get() null") 
+    public void TestGetNull() throws BadRequestException {
+        DistanceCalculator calculator = factory.get(null);
+        assertTrue(calculator instanceof VincentyCalculator);
+    }
+
+    @Test
     @DisplayName("gilberte: test supported() is not null") 
     public void TestSupportedNotNull() {
         List<String> supported = factory.supported();
