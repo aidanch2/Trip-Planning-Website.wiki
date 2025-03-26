@@ -6,9 +6,7 @@ import com.tco.misc.BadRequestException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class TestDistancesRequest {
@@ -65,6 +63,19 @@ public class TestDistancesRequest {
         assertEquals(2, distances.size());
         
         assertEquals(10984L, distances.get(0));
+    }
+
+    @Test
+    @DisplayName("adelleva: Testing that the refactoring for it to use a formula from CalculatorFactory worked")
+    public void testCalculatorSelection() throws BadRequestException {
+        Double earthRadius = 7543.0;
+        String formula = "vincenty";
+        Places places = new Places();
+        DistancesRequest request = new DistancesRequest(earthRadius, formula, places, "distances");
+        DistanceCalculator calculator = request.selectCalculator(formula);
+        
+        assertNotNull(calculator, "There should be a calculator");
+        assertTrue(calculator instanceof DistanceCalculator, "There exists a calculator");
     }
 
 }
