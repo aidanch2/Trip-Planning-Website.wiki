@@ -9,7 +9,6 @@ import org.junit.jupiter.api.BeforeEach;
 
 public class TestTourRequest {
 
-    private TourRequest tourRequest;
     private Places places;
     private Double earthRadius;
     private String formula;
@@ -39,6 +38,7 @@ public class TestTourRequest {
     @Test
     @DisplayName("adelleva: Testing that all constructors call properly")
     public void testConstructorCalling() {
+        private TourRequest tourRequest;
         tourRequest = new TourRequest(places, earthRadius, formula, response);
         assertNotNull(tourRequest, "TourRequest should not return null");
     }
