@@ -25,10 +25,9 @@ public class TestTourOptimizer {
 public void testEmptyPlaces() throws BadRequestException{
     Places places = new Places();
     double earthRadius = 6378137;
-    String formula = "vincenty";
+    String formula = "cosines";
     double response = 1.0;
-    TourOptimizer optimizer = new TourOptimizer(places, earthRadius, formula, response) {
-    };
+    TourOptimizer optimizer = new OneOptimizer(places, earthRadius, formula, response);
     Places result = optimizer.construct();
     assertEquals(0, result.size());
 
@@ -41,10 +40,9 @@ public void testOnePlaces() throws BadRequestException{
     Place FortCollins = new Place("40.59153", "-105.07960");
     places.add(FortCollins);
     double earthRadius = 6378137;
-    String formula = "vincenty";
+    String formula = "cosines";
     double response = 1.0;
-    TourOptimizer optimizer = new TourOptimizer(places, earthRadius, formula, response) {
-    };
+    TourOptimizer optimizer = new OneOptimizer(places, earthRadius, formula, response);
     Places result = optimizer.construct();
     assertEquals(1, result.size(), "One place should return one place.");
     assertEquals(FortCollins, result.get(0), "One place should match input place");
@@ -62,10 +60,9 @@ public void testNNThreePlaces() throws BadRequestException{
     places.add(Greeley);
 
     double earthRadius = 6378137;
-    String formula = "vincenty";
+    String formula = "cosines";
     double response = 1.0;
-    TourOptimizer optimizer = new TourOptimizer(places, earthRadius, formula, response) {
-    };
+    TourOptimizer optimizer = new OneOptimizer(places, earthRadius, formula, response);
     Places result = optimizer.construct();
 
     assertEquals(3, result.size(), "Should return three places.");
@@ -97,10 +94,9 @@ public void testNNFourPlaces() throws BadRequestException{
     places.add(Dallas);
 
     double earthRadius = 6378137;
-    String formula = "vincenty";
+    String formula = "cosines";
     double response = 1.0;
-    TourOptimizer optimizer = new TourOptimizer(places, earthRadius, formula, response) {
-    };
+    TourOptimizer optimizer = new OneOptimizer(places, earthRadius, formula, response);
     Places result = optimizer.construct();
 
     assertEquals(4, result.size(), "Should return four places.");

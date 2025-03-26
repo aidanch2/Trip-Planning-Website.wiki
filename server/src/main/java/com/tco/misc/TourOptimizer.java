@@ -28,22 +28,12 @@ public abstract class TourOptimizer {
         }
         int n = places.size();
 
-        long[][] distanceMatrix = new long[n][n];
-        for(int i = 0; i < n; i++){
-            for(int j = 0; j < n; j++){
-                if(i == j){
-                    distanceMatrix[i][j] = 0;
-                } else {
-                    distanceMatrix[i][j] = calculator.between(places.get(i), places.get(j), earthRadius); 
-                }
-            }
-        }
+        long[][] distanceMatrix = createDistanceMatrix(calculator, n);
 
         int[] tour = new int[n];
         int[] bestTour = new int[n];
         long bestDistance = Long.MAX_VALUE;
         boolean[] unvisited = new boolean[n];
-        int numberUnvisited = n;
         long startTime = System.currentTimeMillis();
 
         for(int start = 0; start < n && withinTime(startTime); start++){
@@ -75,9 +65,7 @@ public abstract class TourOptimizer {
 
             if(totalDistance < bestDistance){
                 bestDistance = totalDistance;
-                for(int i =0; i < n; i++){
-                    bestTour[i] = tour[i];
-                }
+                System.arraycopy(tour, 0, bestTour, 0, n);
             }
         }
         Places result = new Places();
@@ -87,7 +75,20 @@ public abstract class TourOptimizer {
         }
         return result;
     }
-
+    //helper method for creating the distance matrix
+    private long[][] createDistanceMatrix(DistanceCalculator calculator, int n){
+        long[][] distanceMatrix = new long[n][n];
+        for(int i = 0; i < n; i++){
+            for(int j = 0; j < n; j++){
+                if(i == j){
+                    distanceMatrix[i][j] = 0;
+                } else {
+                    distanceMatrix[i][j] = calculator.between(places.get(i), places.get(j), earthRadius); 
+                }
+            }
+        }
+        return distanceMatrix;
+    }
     //helper method to check response time
     private boolean withinTime(long startTime){
         long timeLimit = (long) (response * 1000);

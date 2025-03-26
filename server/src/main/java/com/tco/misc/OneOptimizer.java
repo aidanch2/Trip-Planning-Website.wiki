@@ -5,8 +5,6 @@ public class OneOptimizer extends TourOptimizer {
     public OneOptimizer(Places places, double earthRadius, String formula, double response){
         super(places, earthRadius, formula, response);
     }
-    public Places construct(){
-        throw new UnsupportedOperationException("nearest neighbor needs to be implemented here");
-    }
+    
 
 }
