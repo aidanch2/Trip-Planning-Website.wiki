@@ -5,6 +5,7 @@ import com.tco.misc.HaversineCalculator;
 import com.tco.misc.VincentyCalculator;
 import com.tco.misc.CosinesCalculator;
 import com.tco.misc.BadRequestException;
+import com.tco.misc.CalculatorFactory;
 
 // Refactored our implementation of distances by chatting with t27. 
 
@@ -37,20 +38,8 @@ public class DistancesRequest extends Request {
     }
     
     public DistanceCalculator selectCalculator(String formula) throws BadRequestException {
-        DistanceCalculator calculator;
-
-        String selectedFormula = (formula == null) ? "vincenty" : formula.toLowerCase();
-
-        if (selectedFormula.equals("haversine")) {
-            calculator = new HaversineCalculator();
-        } else if(selectedFormula.equals("vincenty")) {
-            calculator = new VincentyCalculator(); 
-        }  else if (selectedFormula.equals("cosines")) {
-            calculator = new CosinesCalculator();
-        } else {
-            throw new BadRequestException();
-        }
-        return calculator;
+        CalculatorFactory factorySelection = new CalculatorFactory();
+        return factorySelection.get(formula);
     }
 
     private long calculateDistance(Place from, Place to, DistanceCalculator calculator) {
