@@ -1,9 +1,19 @@
 package com.tco.requests;
+import com.tco.misc.BadRequestException;
+import com.tco.misc.OptimizerFactory;
+import com.tco.misc.TourOptimizer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+// Advice to use a logger from t27 because I was stuck as we're not supposed to use print statements
+
 public class TourRequest extends Request {
-    Places places;
-    Double earthRadius;
-    String formula;
-    Double response;
+    private final transient Logger log = LoggerFactory.getLogger(TourRequest.class);
+    private Places places;
+    private Double earthRadius;
+    private String formula;
+    private Double response;
+
     public TourRequest(Places places, Double earthRadius, String formula, Double response){
         this.places = places;
         this.earthRadius = earthRadius;
@@ -12,9 +22,10 @@ public class TourRequest extends Request {
     }
 
     @Override 
-    public void buildResponse(){
-        throw new UnsupportedOperationException("method is not implemented yet");
+    public void buildResponse() throws BadRequestException {
+        TourOptimizer optimizer = OptimizerFactory.get(places, earthRadius, formula, response);
+        places = optimizer.construct();
+
+        log.info("buildResponse -> {}", this); // used to avoid print statements
     }
 }
-
-

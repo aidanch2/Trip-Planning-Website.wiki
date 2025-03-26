@@ -3,7 +3,7 @@ import com.tco.requests.Places;
 
 public class OptimizerFactory {
 
-    public TourOptimizer get(Places places, Double earthRadius, String formula, Double response) {
+    public static TourOptimizer get(Places places, Double earthRadius, String formula, Double response) {
         TourOptimizer optimizer; 
 
         if (response == null || response <= 0) {
