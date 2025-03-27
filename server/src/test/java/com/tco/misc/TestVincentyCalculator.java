@@ -18,19 +18,23 @@ public class TestVincentyCalculator{
         }
     }
 
+
     @Test
     @DisplayName("aidanch2: testing VCalc distance")
      public void VincentyCalcWorkingDistance(){
-        double earthRadius = 6378137;    
-        Place geo1 = new Place("-33.86960", "151.20695");
-        Place geo2 = new Place("-37.81753", "144.96715");
+        //numbers sampled from netID adbarnes.json in distances tests of student repo 
+        double earthRadius = 6378244;    
+        Place geo1 = new Place("8.54431", "-0.38561");
+        Place geo2 = new Place("7.40283", "0.94241");
         VincentyCalculator vCalc = new VincentyCalculator();
         long distance = vCalc.between(geo1, geo2, earthRadius);
-        assertEquals(713601, distance);
-        Place geo3 = new Place("90", "-180");
-        Place geo4 = new Place("-90", "-180");
+        assertEquals(193860, distance);
+        Place geo3 = new Place("-2.40432", "6.52427");
+        Place geo4 = new Place( "-6.93043", "-13.34253");
         long distance2 = vCalc.between(geo3, geo4, earthRadius);
         
-        assertEquals(20003931, distance2);
+        assertEquals(2260474, distance2);
+        long distance3 = vCalc.between(geo3, geo3, earthRadius);
+        assertEquals(0, distance3);
     }
 }
