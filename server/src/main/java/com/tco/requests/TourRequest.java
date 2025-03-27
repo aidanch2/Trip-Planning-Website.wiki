@@ -14,11 +14,20 @@ public class TourRequest extends Request {
     private String formula;
     private Double response;
 
-    public TourRequest(Places places, Double earthRadius, String formula, Double response){
+    public TourRequest() {
+        this.places = null;
+        this.earthRadius = null;
+        this.formula = null;
+        this.response = null;
+        this.requestType = "tour";
+    }
+
+    public TourRequest(Places places, Double earthRadius, String formula, Double response, String requestType){
         this.places = places;
         this.earthRadius = earthRadius;
         this.formula = formula;
         this.response = response;
+        this.requestType = requestType;
     }
 
     @Override 

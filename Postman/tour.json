@@ -7,15 +7,15 @@
 	},
 	"item": [
 		{
-			"name": "base: correct status",
+			"name": "gilberte: correct status",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
 						"id": "eaa81e94-0a35-40bb-b195-e71dd2eef9f2",
 						"exec": [
-							"pm.test(\"Response is HTTP404 status\", () => {",
-							"    pm.response.to.have.status(404);",
+							"pm.test(\"Response is HTTP200 status\", () => {",
+							"    pm.response.to.have.status(200);",
 							"});",
 							""
 						],
@@ -33,7 +33,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\": \"tour\"\n}",
+					"raw": "{\"requestType\": \"tour\", \"earthRadius\": 20914213, \"response\": 0.556666, \"places\": [{\"name\": \"Westfall Hall\", \"municipality\": \"Fort Collins\", \"latitude\": \"40.343817116704025\", \"longitude\": \"-105.05393140272428\", \"elevation\": \"5021\"}, {\"name\": \"Shedd Aquarium\", \"municipality\": \"Chicago\", \"latitude\": \"41.520325364732292\", \"longitude\": \"-87.36501437826071\", \"elevation\": \"610\"}]}",
 					"options": {
 						"raw": {
 							"language": "json"

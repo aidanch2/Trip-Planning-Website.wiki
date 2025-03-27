@@ -39,7 +39,7 @@ public class TestTourRequest {
     @DisplayName("adelleva: Testing that all constructors call properly")
     public void testConstructorCalling() {
         TourRequest tourRequest;
-        tourRequest = new TourRequest(places, earthRadius, formula, response);
+        tourRequest = new TourRequest(places, earthRadius, formula, response, "tour");
         assertNotNull(tourRequest, "TourRequest should not return null");
     }
 
