@@ -1,0 +1,57 @@
+{
+	"info": {
+		"_postman_id": "8542a587-f917-4926-b7e8-16e064a183e4",
+		"name": "Benchmarking",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_uid": "26277702-8542a587-f917-4926-b7e8-16e064a183e4"
+	},
+	"item": [
+		{
+			"name": "base: correct status Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "110c1c7f-e480-4468-980d-1eedf979f639",
+						"exec": [
+							"pm.test(\"Response is HTTP404 status\", () => {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "1bacf03b-b1be-457c-970c-08d79f29882b",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"tour\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
