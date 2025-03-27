@@ -34,12 +34,17 @@ public class TestConfigRequest {
     public void testFeatures2(){
         assertTrue(conf.validFeature("distances"));
     }
+    @Test
+    @DisplayName("base: Features includes \"tour\"")
+    public void testFeatures3(){
+        assertTrue(conf.validFeature("tour"));
+    }
 
 
     @Test
     @DisplayName("base: Features list is expected length")
     public void testFeaturesLength(){
-        assertEquals(conf.getFeatures().size(), 2);
+        assertEquals(conf.getFeatures().size(), 3);
     }
 
     /*
