@@ -1,54 +1,54 @@
 package com.tco.misc;
 import com.tco.requests.Places;
-import com.tco.misc.CalculatorFactory;
-import com.tco.misc.BadRequestException;
 
 public abstract class TourOptimizer {
-   protected Places places;
-   protected double earthRadius;
-   protected String formula;
-   protected double response;
-    public TourOptimizer(Places places, Double earthRadius, String formula, Double response){
+    protected Places places;
+    protected double earthRadius;
+    protected String formula;
+    protected double response;
+
+    public TourOptimizer(Places places, Double earthRadius, String formula, Double response) {
         this.places = places;
         this.earthRadius = earthRadius;
         this.formula = formula;
         this.response = response;
     }
-    public Places construct(){
-        if (places.size() <= 1){
+
+    public Places construct() {
+        if (places.size() <= 1) {
             return places;
         }
       
         CalculatorFactory factory = new CalculatorFactory();
         DistanceCalculator calculator;
-        try{
+
+        try {
         calculator = factory.get(formula);
-        } catch (BadRequestException e){
+        } catch (BadRequestException e) {
             return places;
         }
+
         int n = places.size();
-
         long[][] distanceMatrix = createDistanceMatrix(calculator, n);
-
         int[] tour = new int[n];
         int[] bestTour = new int[n];
         long bestDistance = Long.MAX_VALUE;
         boolean[] unvisited = new boolean[n];
         long startTime = System.currentTimeMillis();
 
-        for(int start = 0; start < n && withinTime(startTime); start++){
-            for(int i = 0; i < n; i++){
+        for(int start = 0; start < n && withinTime(startTime); start++) {
+            for(int i = 0; i < n; i++) {
                 unvisited[i] = true;
             }
             tour[0] = start;
             unvisited[start] = false;
             
-            for(int i = 1; i < n; i++){
+            for(int i = 1; i < n; i++) {
                 int lastCity = tour[i - 1];
                 int nearest = -1;
                 long minDist = Long.MAX_VALUE;
-                for(int j = 0; j < n; j++){
-                    if(unvisited[j] && distanceMatrix[lastCity][j] < minDist){
+                for(int j = 0; j < n; j++) {
+                    if(unvisited[j] && distanceMatrix[lastCity][j] < minDist) {
                         minDist = distanceMatrix[lastCity][j];
                         nearest = j;
                     }
@@ -75,8 +75,9 @@ public abstract class TourOptimizer {
         }
         return result;
     }
+
     //helper method for creating the distance matrix
-    private long[][] createDistanceMatrix(DistanceCalculator calculator, int n){
+    private long[][] createDistanceMatrix(DistanceCalculator calculator, int n) {
         long[][] distanceMatrix = new long[n][n];
         for(int i = 0; i < n; i++){
             for(int j = 0; j < n; j++){
@@ -89,13 +90,13 @@ public abstract class TourOptimizer {
         }
         return distanceMatrix;
     }
+
     //helper method to check response time
-    private boolean withinTime(long startTime){
+    private boolean withinTime(long startTime) {
         long timeLimit = (long) (response * 1000);
         return (System.currentTimeMillis() - startTime) < timeLimit;
     }
 
-
-    public void improve(){
+    public void improve() {
     }
 }
