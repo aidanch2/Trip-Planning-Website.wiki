@@ -7,6 +7,8 @@ public abstract class TourOptimizer {
     protected String formula;
     protected double response;
 
+    private static final long MILLIS_PER_SECOND = 1000;
+
     public TourOptimizer(Places places, Double earthRadius, String formula, Double response) {
         this.places = places;
         this.earthRadius = earthRadius;
@@ -93,7 +95,7 @@ public abstract class TourOptimizer {
 
     //helper method to check response time
     private boolean withinTime(long startTime) {
-        long timeLimit = (long) (response * 1000);
+        long timeLimit = (long) (response * MILLIS_PER_SECOND);
         return (System.currentTimeMillis() - startTime) < timeLimit;
     }
 
