@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "05da2dee-6703-4612-ab32-f027b4df0cae",
+		"_postman_id": "318f543f-fa48-4b00-be0c-07d158e2b1fa",
 		"name": "config",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_uid": "25883428-05da2dee-6703-4612-ab32-f027b4df0cae"
+		"_uid": "42597157-318f543f-fa48-4b00-be0c-07d158e2b1fa"
 	},
 	"item": [
 		{
@@ -12,7 +12,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "abad638e-4be4-4f41-b4d2-ccc97abf3a1d",
+						"id": "bcc2e1e3-3ad8-4e73-858a-c57e519cdb61",
 						"exec": [
 							"pm.test(\"Response is HTTP200 status\", () => {",
 							"    pm.response.to.have.status(200);",
@@ -22,7 +22,7 @@
 					}
 				}
 			],
-			"id": "3d1ff383-8370-497b-a915-eaba103c50e2",
+			"id": "a6c112bc-b962-4c1b-a90d-78ac8c429730",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -32,6 +32,60 @@
 				"body": {
 					"mode": "raw",
 					"raw": "{\n    \"requestType\": \"config\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/config",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"config"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "baldwin2.json distances test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "5efaedd9-4df9-4473-a827-04fcafecffb6",
+						"exec": [
+							"pm.test(\"Response has correct distances array\", function () {",
+							"    const json = pm.response.json();",
+							"",
+							"    if (pm.response.code === 200) {",
+							"        const expectedDistances = [9503, 13468, 17733, 17527];",
+							"        pm.expect(json).to.have.property(\"distances\");",
+							"        pm.expect(json.distances).to.be.an(\"array\").that.deep.equals(expectedDistances);",
+							"    } else {",
+							"        console.warn(\"Skipping distance test because response was not 200 OK.\");",
+							"    }",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "d48f717a-9afc-4f0b-a23c-9b4c8916cce4",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"distances\",\n    \"places\": [\n        {\n            \"name\": \"Centennial Park\",\n            \"latitude\": 36.148946,\n            \"longitude\": -86.812750\n        },\n        {\n            \"name\": \"Rio Bonito\",\n            \"latitude\": -22.733250,\n            \"longitude\": -42.614324\n        },\n        {\n            \"name\": \"Santa Claus Village\",\n            \"latitude\": 65.001287,\n            \"longitude\": 26.779353\n        },\n        {\n            \"name\": \"Sydney Opera House\",\n            \"latitude\": -33.856784,\n            \"longitude\": 151.215297\n        }\n    ],\n    \"earthRadius\": 7543\n}",
 					"options": {
 						"raw": {
 							"language": "json"
