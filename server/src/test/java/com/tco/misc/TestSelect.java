@@ -10,7 +10,7 @@ public class TestSelect {
     
     @Test
     @DisplayName("gilberte testing Select Class existence")
-    public void VincentyCalcClassExists() {
+    public void SelectClassExists() {
         try{
         Class.forName("com.tco.misc.Select");
         } catch(ClassNotFoundException e){
