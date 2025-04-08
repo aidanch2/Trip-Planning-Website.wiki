@@ -1,18 +1,18 @@
 {
 	"info": {
-		"_postman_id": "fda1170b-e797-47e2-8411-43e0b722cc36",
+		"_postman_id": "d6c782a2-95a8-4238-9c48-c1d5c725bf52",
 		"name": "tour",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_uid": "42628141-fda1170b-e797-47e2-8411-43e0b722cc36"
+		"_uid": "25883428-d6c782a2-95a8-4238-9c48-c1d5c725bf52"
 	},
 	"item": [
 		{
-			"name": "base: correct status",
+			"name": "gilberte: correct status",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "c89784ce-8731-4bcb-b181-e1b1c8ddbe36",
+						"id": "eaa81e94-0a35-40bb-b195-e71dd2eef9f2",
 						"exec": [
 							"pm.test(\"Response is HTTP200 status\", () => {",
 							"    pm.response.to.have.status(200);",
@@ -22,20 +22,9 @@
 						"type": "text/javascript",
 						"packages": {}
 					}
-				},
-				{
-					"listen": "prerequest",
-					"script": {
-						"id": "a1a0e463-1b13-40c2-a3d1-f0e9f2cbe27f",
-						"exec": [
-							""
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
 				}
 			],
-			"id": "3bc272f2-7c98-4dba-9720-10f5f288f308",
+			"id": "d18eb98b-593f-4ff8-8abe-122ddf8566a9",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -44,7 +33,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\" : \"tour\",\n  \"earthRadius\" : 20914213,\n  \"response\" : 0.556666,\n\n  \"places\" : [\n    {\"name\": \"Westfall Hall\", \"municipality\": \"Fort Collins\", \"latitude\": \"40.343817116704025\",\"longitude\": \"-105.05393140272428\", \"elevation\": \"5021\"},\n    {\"name\":\"Shedd Aquarium\",\"municipality\":\"Chicago\",\"latitude\":\"41.520325364732292\",\"longitude\":\"-87.36501437826071\",\"elevation\":\"610\"},\n    {\"name\":\"Stonehenge\",\"municipality\":\"Salisbury\",\"latitude\":\"51.104497939782766\",\"longitude\":\"1.4935317414259\",\"elevation\":\"332\"},\n    {\"name\": \"Canvas Stadium\", \"municipality\": \"Fort Collins\", \"latitude\": \"40.570071766004936\",\"longitude\": \"-105.08845626059554\", \"elevation\": \"5005\"},\n    {\"name\": \"Copper Mountain\", \"municipality\": \"Copper\", \"latitude\": \"39.30227047687099\",\"longitude\": \"-106.09031884584706\", \"elevation\": \"10038\"},\n    {\"name\": \"Moby Arena\", \"municipality\": \"Fort Collins\", \"latitude\": \"40.5759301423008\",\"longitude\": \"-105.09322589607349\", \"elevation\": \"5022\"},\n    {\"name\": \"Disneyland Park\", \"municipality\": \"Anaheir\", \"latitude\": \"33.484415608412365\",\"longitude\": \"-117.55088349267468\", \"elevation\": \"134\"},\n    {\"name\": \"Universal Studios Florida\", \"municipality\": \"Orlando\", \"latitude\": \"28.284671385551644\",\"longitude\": \"-81.280642639077826\", \"elevation\": \"97\"}\n  ]\n}",
+					"raw": "{\"requestType\": \"tour\", \"earthRadius\": 20914213, \"response\": 0.556666, \"places\": [{\"name\": \"Westfall Hall\", \"municipality\": \"Fort Collins\", \"latitude\": \"40.343817116704025\", \"longitude\": \"-105.05393140272428\", \"elevation\": \"5021\"}, {\"name\": \"Shedd Aquarium\", \"municipality\": \"Chicago\", \"latitude\": \"41.520325364732292\", \"longitude\": \"-87.36501437826071\", \"elevation\": \"610\"}]}",
 					"options": {
 						"raw": {
 							"language": "json"
