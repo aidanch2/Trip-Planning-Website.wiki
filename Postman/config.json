@@ -81,7 +81,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\": \"distances\",\n    \"places\": [\n        {\n            \"name\": \"Centennial Park\",\n            \"latitude\": \"36.148946\",\n            \"longitude\": \"-86.812750\"\n        },\n        {\n            \"name\": \"Rio Bonito\",\n            \"latitude\": \"-22.733250\",\n            \"longitude\": \"-42.614324\"\n        },\n        {\n            \"name\": \"Santa Claus Village\",\n            \"latitude\": \"65.001287\",\n            \"longitude\": \"26.779353\"\n        },\n        {\n            \"name\": \"Sydney Opera House\",\n            \"latitude\": \"-33.856784\",\n            \"longitude\": \"151.215297\"\n        }\n    ],\n    \"earthRadius\": 7543\n}",
+					"raw": "{\n    \"requestType\": \"distances\",\n    \"places\": [\n        {\n            \"name\": \"Centennial Park\",\n            \"latitude\": 36.148946,\n            \"longitude\": -86.812750\n        },\n        {\n            \"name\": \"Rio Bonito\",\n            \"latitude\": -22.733250,\n            \"longitude\": -42.614324\n        },\n        {\n            \"name\": \"Santa Claus Village\",\n            \"latitude\": 65.001287,\n            \"longitude\": 26.779353\n        },\n        {\n            \"name\": \"Sydney Opera House\",\n            \"latitude\": -33.856784,\n            \"longitude\": 151.215297\n        }\n    ],\n    \"earthRadius\": 7543\n}",
 					"options": {
 						"raw": {
 							"language": "json"
