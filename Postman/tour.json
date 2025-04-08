@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "d6c782a2-95a8-4238-9c48-c1d5c725bf52",
+		"_postman_id": "f45ccce8-ca50-4e4f-8869-016a3ccb24df",
 		"name": "tour",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_uid": "25883428-d6c782a2-95a8-4238-9c48-c1d5c725bf52"
+		"_uid": "42597157-f45ccce8-ca50-4e4f-8869-016a3ccb24df"
 	},
 	"item": [
 		{
@@ -12,7 +12,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "eaa81e94-0a35-40bb-b195-e71dd2eef9f2",
+						"id": "4344eaf9-fec3-41bc-aaa4-0f7336121b40",
 						"exec": [
 							"pm.test(\"Response is HTTP200 status\", () => {",
 							"    pm.response.to.have.status(200);",
@@ -24,7 +24,7 @@
 					}
 				}
 			],
-			"id": "d18eb98b-593f-4ff8-8abe-122ddf8566a9",
+			"id": "270250f9-dbe8-4274-8864-daa82f461554",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
