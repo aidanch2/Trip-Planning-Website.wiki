@@ -7,7 +7,7 @@
 	},
 	"item": [
 		{
-			"name": "gilberte: correct status",
+			"name": "base: correct status",
 			"event": [
 				{
 					"listen": "test",
