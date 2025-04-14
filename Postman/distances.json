@@ -51,6 +51,53 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "gilberte: distances test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "5ccb05ae-8c87-44f0-b3f4-da760a90b928",
+						"exec": [
+							"pm.test(\"Response is HTTP200 status\", () => {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "af3c4f7d-9f21-4c56-b8fa-846247fa308b",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\" : \"distances\",\n    \"places\": [{\"name\": \"Mazowieckie Centrum Słuchu\", \"latitude\": \"52.23423673\", \"longitude\": \"21.02024656\" },\n               {\"name\": \"A place 2\", \"latitude\": \"-42.21818302\", \"longitude\": \"-70.64587273\" },\n               {\"name\": \"A place 3\", \"latitude\": \"44.07647856\", \"longitude\": \"-123.12060706\" },\n               {\"name\": \"Link Lake\", \"latitude\": \"-25.78723896\", \"longitude\": \"121.81418829\" }],\n    \"earthRadius\" : 3748000\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
