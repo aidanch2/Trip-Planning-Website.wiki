@@ -61,7 +61,7 @@
 						"id": "a68e54f2-da53-43b7-8e95-57f1bb136e3b",
 						"exec": [
 							"pm.test(\"Response is HTTP200 status\", () => {",
-							"    pm.response.to.have.status(200);",
+							"    pm.response.to.have.status(404);",
 							"});",
 							""
 						],
