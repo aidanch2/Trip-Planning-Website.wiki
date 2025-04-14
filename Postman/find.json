@@ -51,6 +51,53 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "c837224025.json find test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "a68e54f2-da53-43b7-8e95-57f1bb136e3b",
+						"exec": [
+							"pm.test(\"Response is HTTP200 status\", () => {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "98efa75c-e444-494e-917c-bb6d536eca4f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"clover\",\n    \"limit\": 5,\n    \"found\": 15,\n    \"places\": [\n        {\n            \"id\": \"1840016478\",\n            \"name\": \"Clover\",\n            \"municipality\": \"Clover\",\n            \"region\": \"South Carolina\",\n            \"country\": \"United States\",\n            \"latitude\": \"35.1125\",\n            \"longitude\": \"-81.2202\"\n        },\n        {\n            \"id\": \"1840024810\",\n            \"name\": \"Clover\",\n            \"municipality\": \"Clover\",\n            \"region\": \"Virginia\",\n            \"country\": \"United States\",\n            \"latitude\": \"36.8389\",\n            \"longitude\": \"-78.7284\"\n        },\n        {\n            \"id\": \"1840151485\",\n            \"name\": \"Clover\",\n            \"municipality\": \"Clover\",\n            \"region\": \"Pennsylvania\",\n            \"country\": \"United States\",\n            \"latitude\": \"41.1289\",\n            \"longitude\": \"-79.1728\"\n        },\n        {\n            \"id\": \"1840041920\",\n            \"name\": \"Clover Creek\",\n            \"municipality\": \"Clover Creek\",\n            \"region\": \"Washington\",\n            \"country\": \"United States\",\n            \"latitude\": \"47.1404\",\n            \"longitude\": \"-122.383\"\n        },\n        {\n            \"id\": \"1840009544\",\n            \"name\": \"Cloverdale\",\n            \"municipality\": \"Cloverdale\",\n            \"region\": \"Indiana\",\n            \"country\": \"United States\",\n            \"latitude\": \"39.5211\",\n            \"longitude\": \"-86.7995\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
