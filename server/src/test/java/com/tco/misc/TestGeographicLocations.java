@@ -1,6 +1,9 @@
 package com.tco.misc;
 import com.tco.requests.FindRequest;
 // import com.tco.requests.NearRequest;
+import com.tco.requests.Places;
+import com.tco.requests.Place;
+import com.tco.requests.Distances;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.DisplayName;
@@ -11,5 +14,23 @@ public class TestGeographicLocations {
     @DisplayName("adelleva: Testing that FindRequest is called correctly for GeographicLocations")
     public void testFindRequestExistance() {
         assertTrue(FindRequest.class != null, "FindRequest does exist");
+    }
+
+
+
+    @Test
+    @DisplayName("gilberte: Testing distances method works correctly")
+    public void testDistancesMethod() throws BadRequestException{
+
+        GeographicLocations geographicLocations = new GeographicLocations(6371, "vincenty");
+        Places places = new Places();
+
+        Place newYork =  new Place("40.7128", "-74.0060");
+        Place newOrleans = new Place("29.9509", "-90.0758");
+        places.add(newOrleans);
+
+        Distances distances = geographicLocations.distances(newYork, places);
+        assertEquals(1, distances.size(), "Size of distances should be one");
+
     }
 }
