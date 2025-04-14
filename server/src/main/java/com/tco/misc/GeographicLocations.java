@@ -6,6 +6,13 @@ import com.tco.requests.FindRequest;
 // import com.tco.requests.NearRequest;
 
 public class GeographicLocations {
+    protected final double earthRadius;
+    protected final String formula;
+
+    public GeographicLocations(double earthRadius, String formula){
+        this.earthRadius = earthRadius;
+        this.formula = formula;
+    }
     
     public Places find(String match, String type, String where, Integer limit) {
         return new Places();
@@ -19,7 +26,17 @@ public class GeographicLocations {
         return new Places();
     }
 
-    public Distances distances(Place place, Places places) {
-        return new Distances();
+    public Distances distances(Place place, Places places) throws BadRequestException{
+        Distances distances = new Distances();
+        CalculatorFactory calculatorFactory = new CalculatorFactory();
+       
+        DistanceCalculator calculator = calculatorFactory.get(formula);
+
+        for(Place p : places){
+            long distance = calculator.between(place, p, earthRadius);
+            distances.add(distance);
+        }
+
+        return distances;
     }
 }
