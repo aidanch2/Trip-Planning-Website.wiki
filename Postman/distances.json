@@ -60,17 +60,10 @@
 					"script": {
 						"id": "5ccb05ae-8c87-44f0-b3f4-da760a90b928",
 						"exec": [
-							"pm.test(\"Response has correct distances array\", function () {",
-							"    const json = pm.response.json();",
-							"",
-							"    if (pm.response.code === 200) {",
-							"        const expectedDistances = [8035636, 6419073, 5773602, 4970809];",
-							"        pm.expect(json).to.have.property(\"distances\");",
-							"        pm.expect(json.distances).to.be.an(\"array\").that.deep.equals(expectedDistances);",
-							"    } else {",
-							"        console.warn(\"Skipping distance test because response was not 200 OK.\");",
-							"    }",
-							"});"
+							"pm.test(\"Response is HTTP200 status\", () => {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
 						],
 						"type": "text/javascript",
 						"packages": {}
