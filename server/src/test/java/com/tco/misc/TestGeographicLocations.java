@@ -40,4 +40,16 @@ public class TestGeographicLocations {
         assertEquals(1, distances.size(), "Size of distances should be one");
 
     }
+
+    @Test
+    @DisplayName("gilberte: Testing near method invalid distance")
+    public void testInvalidDistanceNear() throws BadRequestException{
+        GeographicLocations geographicLocations = new GeographicLocations(6371, "vincenty");
+
+        Place place = new Place("40.7128", "-74.0060");
+        assertThrows(BadRequestException.class, () -> {
+            geographicLocations.near(place, -10.0, 6371.0, "vincenty", 5);
+        });
+       
+    }
 }

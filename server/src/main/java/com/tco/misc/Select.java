@@ -5,8 +5,8 @@ public class Select {
     private final static String COLUMN = "city";
     private final static String COLUMNS = "city,city_ascii,city_alt,lat,lng,country,admin_name,admin_name_ascii,admin_type,capital,population,population_proper";
 
-    public  static String near(int limit) {
-        String where =  " WHERE lat BETWEEN 39.5 AND 40.5 AND lng BETWEEN -105.5 AND -104.5 ";
+    public  static String near(double latMin, double latMax, double lonMin, double lonMax, int limit) {
+        String where = String.format(" WHERE lat BETWEEN %f AND %f AND lng BETWEEN %f AND %f ", latMin, latMax, lonMin, lonMax);
         return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 
@@ -35,7 +35,7 @@ public class Select {
         return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 
-    private static String statement(String where, String data, String limit) {
+    static String statement(String where, String data, String limit) {
         return "SELECT "
               + data
               + " FROM " + TABLE

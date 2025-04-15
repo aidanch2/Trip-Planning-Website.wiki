@@ -32,8 +32,44 @@ public class GeographicLocations {
         }
     }
 
-    public Places near(Place place, Double distance, Double earthRadius, String formula, Integer limit) {
-        return new Places();
+    public Places near(Place place, Double distance, Double earthRadius, String formula, Integer limit) throws BadRequestException {
+
+        double lat = place.latRadians();
+        double lon = place.lonRadians();
+
+        double degreesPerUnit = 180.0 / (Math.PI * earthRadius);
+        double latMin = lat - (distance * degreesPerUnit);
+        double latMax = lat + (distance * degreesPerUnit);
+        double lonMin = lon - (distance * degreesPerUnit / Math.cos(lat));
+        double lonMax = lon + (distance * degreesPerUnit / Math.cos(lat));
+
+        String sql = Select.near(latMin, latMax, lonMin, lonMax, limit);
+        Places nearbyPlaces;
+        try {
+            nearbyPlaces = Database.places(sql, limit);
+        } catch (Exception e) {
+            throw new BadRequestException();
+        }
+
+        CalculatorFactory calcFactory = new CalculatorFactory();
+        DistanceCalculator calc = calcFactory.get(formula);
+
+        Places filtered = new Places();
+
+        for(Place p : nearbyPlaces){
+            long calcDistances = calc.between(place, p, earthRadius);
+            if(calcDistances <= distance) {
+                filtered.add(p);
+            }
+        }
+
+        if (filtered.size() > limit) {
+            Places limited = new Places();
+            limited.addAll(filtered.subList(0, limit));
+            return limited;
+        }
+
+        return filtered;
     }
 
     public Distances distances(Place place, Places places) throws BadRequestException{
