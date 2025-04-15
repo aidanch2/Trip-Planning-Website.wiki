@@ -3,7 +3,10 @@ import com.tco.requests.Places;
 import com.tco.requests.Place;
 import com.tco.requests.Distances;
 import com.tco.requests.FindRequest;
-// import com.tco.requests.NearRequest;
+import com.tco.requests.NearRequest;
+import java.lang.Exception;
+import java.lang.String;
+
 
 public class GeographicLocations {
     protected final double earthRadius;
@@ -18,9 +21,16 @@ public class GeographicLocations {
         return new Places();
     }
 
-    // public int found(String match, String type, String where) {
-    //     return 0;
-    // }
+    // added the throws BadRequestExpetion so the try block can be closed
+    public int found(String match, String type, String where) throws BadRequestException{
+        try {
+            String sql = Select.foundExtended(match, type, where);
+            return Database.found(sql);
+        }
+        catch (Exception e) {
+            throw new BadRequestException();
+        }
+    }
 
     public Places near(Place place, Double distance, Double earthRadius, String formula, Integer limit) {
         return new Places();

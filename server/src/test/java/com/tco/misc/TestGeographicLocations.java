@@ -1,6 +1,6 @@
 package com.tco.misc;
 import com.tco.requests.FindRequest;
-// import com.tco.requests.NearRequest;
+import com.tco.requests.NearRequest;
 import com.tco.requests.Places;
 import com.tco.requests.Place;
 import com.tco.requests.Distances;
@@ -16,7 +16,14 @@ public class TestGeographicLocations {
         assertTrue(FindRequest.class != null, "FindRequest does exist");
     }
 
-
+    @Test
+    @DisplayName("adelleva: Testing that the found method works with empty values")
+    public void testFoundMethod() throws Exception {
+        GeographicLocations foundTest = new GeographicLocations(3959.0, "vincenty");
+        assertThrows(BadRequestException.class, () -> { 
+            foundTest.found(null, null, null);
+        });
+    }
 
     @Test
     @DisplayName("gilberte: Testing distances method works correctly")
