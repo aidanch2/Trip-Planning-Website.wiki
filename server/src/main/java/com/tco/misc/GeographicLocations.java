@@ -60,13 +60,10 @@ public class GeographicLocations {
             long calcDistances = calc.between(place, p, earthRadius);
             if(calcDistances <= distance) {
                 filtered.add(p);
+                if(filtered.size() == limit){
+                    break;
+                }
             }
-        }
-
-        if (filtered.size() > limit) {
-            Places limited = new Places();
-            limited.addAll(filtered.subList(0, limit));
-            return limited;
         }
 
         return filtered;
