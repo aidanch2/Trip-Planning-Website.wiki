@@ -42,5 +42,23 @@ public class TestFindRequest {
             fail("BuildResponse should handle null match parameter");
         }
     }
-
+    
+    @Test
+    @DisplayName("edwardd Test BuildResponse with null places")
+    public void testBuildResponseWithNullPlaces() throws BadRequestException {
+        findRequest = new FindRequest("Denver", type, where, 5, null, null);
+        
+        try {
+            findRequest.buildResponse();
+            
+            java.lang.reflect.Field placesField = FindRequest.class.getDeclaredField("places");
+            placesField.setAccessible(true);
+            Places placesValue = (Places) placesField.get(findRequest);
+            
+            assertNotNull(placesValue, 
+                "Places should be initialized if it was null");
+        } catch (Exception e) {
+            fail("Exception occurred during test: " + e.getMessage());
+        }
+    }
 }
