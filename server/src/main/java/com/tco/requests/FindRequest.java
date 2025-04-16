@@ -9,6 +9,8 @@ public class FindRequest extends Request {
     private Integer limit;
     private Integer found;
     private Places places;
+    private Double earthRadius;
+    private String formula;
 
     public FindRequest(String match, List<String> type, List<String> where, Integer limit, Integer found, Places places){
         this.match = match;
@@ -17,10 +19,56 @@ public class FindRequest extends Request {
         this.limit = limit;
         this.found = found; 
         this.places = places;
-    }
-    @Override
-    public void buildResponse() throws BadRequestException{
-        throw new UnsupportedOperationException("buildResponse() not yet implemented");
+        this.requestType = "find";
     }
     
+    public FindRequest(String match, List<String> type, List<String> where, Integer limit, 
+                       Integer found, Places places, Double earthRadius, String formula){
+        this(match, type, where, limit, found, places);
+        this.earthRadius = earthRadius;
+        this.formula = formula;
+    }
+    
+    public FindRequest() {
+        this.requestType = "find";
+    }
+
+    @Override
+public void buildResponse() throws BadRequestException {
+    if (places == null) {
+        places = new Places();
+    }
+    
+    if (limit == null) {
+        limit = 50;
+    }
+    
+    try {
+        Double radius = (this.earthRadius != null) ? this.earthRadius : 6371.0;
+        String calcFormula = (this.formula != null) ? this.formula : "vincenty";
+        
+        com.tco.misc.GeographicLocations locations = new com.tco.misc.GeographicLocations(
+            radius, calcFormula
+        );
+        
+        String typeStr = null;
+        String whereStr = null;
+        
+        if (type != null && !type.isEmpty()) {
+            typeStr = type.get(0); 
+        }
+        
+        if (where != null && !where.isEmpty()) {
+            whereStr = where.get(0); 
+        }
+        
+        found = locations.found(match, typeStr, whereStr);
+        
+        if (found > 0 && limit > 0) {
+            places = locations.find(match, typeStr, whereStr, limit);
+        }
+    } catch (Exception e) {
+        throw new BadRequestException();
+    }
+}
 }
