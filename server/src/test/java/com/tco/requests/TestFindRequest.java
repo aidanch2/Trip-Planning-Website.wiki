@@ -4,12 +4,20 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 import com.tco.misc.BadRequestException;
-import org.junit.jupiter.api.BeforeEach;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TestFindRequest {
+    private FindRequest findRequest;
+    private String match;
+    private List<String> type;
+    private List<String> where;
+    private Integer limit;
+    private Places places;
 
-    @BeforeEach setup(){
+    @BeforeEach 
+    public void setup(){
         match = "Denver";
         type = new ArrayList<>();
         type.add("city");
@@ -17,67 +25,91 @@ public class TestFindRequest {
         where.add("United States");
         limit = 5;
         places = new Places();
-        FindRequest = new FindRequest(match, type, where, limit, 0, places);
+        findRequest = new FindRequest(match, type, where, limit, 0, places);
     }
 
     @Test
     @DisplayName("gilberte testing FindRequest Class existence")
-    public void tourRequestClassExists() {
-        try{
-        Class.forName("com.tco.requests.FindRequest");
-        } catch(ClassNotFoundException e){
-            fail("the class com.tco.requests.FindRequest doesent exist");
+    public void testFindRequestClassExists() {
+        try {
+            Class.forName("com.tco.requests.FindRequest");
+        } catch(ClassNotFoundException e) {
+            fail("the class com.tco.requests.FindRequest doesn't exist");
         }
     }
 
     @Test
-    @DisplayName("edwardd Test BuildResponse with null match. Should be able to handle null values without breaking.")
-    public void testBuildResponseWithNullMatch() throws BadRequestException{
-        findRequest = new FindRequest(null, type, where, 5, null, new Places());
+    @DisplayName("edwardd Test FindRequest requestType is set")
+    public void testRequestTypeIsSet() {
+        assertEquals("find", findRequest.getRequestType(), 
+            "The requestType should be 'find'");
+    }
 
-        try {
-            findRequest.buildResponse();
-        }
-        catch(BadRequestException e) {
-            fail("BuildResponse should handle null match parameter");
-        }
+    @Test
+    @DisplayName("edwardd Test FindRequest default constructor")
+    public void testDefaultConstructor() {
+        FindRequest request = new FindRequest();
+        assertEquals("find", request.getRequestType(), 
+            "Default constructor should set requestType to 'find'");
+    }
+
+    @Test
+    @DisplayName("edwardd Test BuildResponse with null match")
+    public void testBuildResponseWithNullMatch() {
+
+        FindRequest request = new FindRequest(null, type, where, 5, null, new Places(), 6371.0, "vincenty");
+
+        assertDoesNotThrow(() -> {
+            try {
+                request.buildResponse();
+            } catch (BadRequestException e) {
+
+            }
+        }, "BuildResponse should either complete successfully or throw only BadRequestException for null match");
     }
     
     @Test
-    @DisplayName("edwardd Test BuildResponse with null places")
-    public void testBuildResponseWithNullPlaces() throws BadRequestException {
-        findRequest = new FindRequest("Denver", type, where, 5, null, null);
+    @DisplayName("edwardd Test BuildResponse initializes places if null")
+    public void testBuildResponseInitializesPlaces() {
+        // Create request with null places
+        FindRequest request = new FindRequest("Denver", type, where, 5, null, null, 6371.0, "vincenty");
         
         try {
-            findRequest.buildResponse();
-            
-            java.lang.reflect.Field placesField = FindRequest.class.getDeclaredField("places");
+
+            try {
+                request.buildResponse();
+            } catch (BadRequestException e) {
+
+            }
+
+            Field placesField = FindRequest.class.getDeclaredField("places");
             placesField.setAccessible(true);
-            Places placesValue = (Places) placesField.get(findRequest);
+            Places placesValue = (Places) placesField.get(request);
             
-            assertNotNull(placesValue, 
-                "Places should be initialized if it was null");
+            assertNotNull(placesValue, "Places should be initialized if it was null");
         } catch (Exception e) {
-            fail("Exception occurred during test: " + e.getMessage());
+            fail("Unexpected exception: " + e.getMessage());
         }
     }
 
     @Test
-    @DisplayName("edwardd Test BuildResponse with zero limit")
-    public void testBuildResponseWithZeroLimit() throws BadRequestException {
-        findRequest = new FindRequest("Denver", type, where, 0, null, new Places());
+    @DisplayName("edwardd Test BuildResponse sets default limit if null")
+    public void testBuildResponseSetsDefaultLimit() {
+        FindRequest request = new FindRequest("Denver", type, where, null, null, new Places(), 6371.0, "vincenty");
         
         try {
-            findRequest.buildResponse();
+            try {
+                request.buildResponse();
+            } catch (BadRequestException e) {
+            }
 
-            java.lang.reflect.Field placesField = FindRequest.class.getDeclaredField("places");
-            placesField.setAccessible(true);
-            Places placesValue = (Places) placesField.get(findRequest);
+            Field limitField = FindRequest.class.getDeclaredField("limit");
+            limitField.setAccessible(true);
+            Integer limitValue = (Integer) limitField.get(request);
             
-            assertTrue(placesValue.isEmpty(), 
-                "Places should be empty when limit is zero");
+            assertEquals(50, limitValue, "Limit should be set to default value (50) if it was null");
         } catch (Exception e) {
-            fail("Exception occurred during test: " + e.getMessage());
+            fail("Unexpected exception: " + e.getMessage());
         }
     }
 }

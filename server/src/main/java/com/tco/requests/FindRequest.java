@@ -34,7 +34,7 @@ public class FindRequest extends Request {
     }
 
     @Override
-public void buildResponse() throws BadRequestException {
+    public void buildResponse() throws BadRequestException {
     if (places == null) {
         places = new Places();
     }
