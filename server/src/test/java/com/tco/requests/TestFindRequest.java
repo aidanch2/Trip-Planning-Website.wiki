@@ -9,6 +9,16 @@ import java.lang.reflect.Field;
 
 public class TestFindRequest {
 
+    @BeforeEach setup(){
+        match = "Denver";
+        type = new ArrayList<>();
+        type.add("city");
+        where = new ArrayList<>();
+        where.add("United States");
+        limit = 5;
+        places = new Places();
+        FindRequest = new FindRequest(match, type, where, limit, 0, places);
+    }
 
     @Test
     @DisplayName("gilberte testing FindRequest Class existence")
