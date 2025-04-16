@@ -29,4 +29,18 @@ public class TestFindRequest {
             fail("the class com.tco.requests.FindRequest doesent exist");
         }
     }
+
+    @Test
+    @DisplayName("edwardd Test BuildResponse with null match. Should be able to handle null values without breaking.")
+    public void testBuildResponseWithNullMatch() throws BadRequestException{
+        findRequest = new FindRequest(null, type, where, 5, null, new Places());
+
+        try {
+            findRequest.buildResponse();
+        }
+        catch(BadRequestException e) {
+            fail("BuildResponse should handle null match parameter");
+        }
+    }
+
 }
