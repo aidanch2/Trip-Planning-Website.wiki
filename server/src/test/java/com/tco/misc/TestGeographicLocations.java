@@ -52,4 +52,13 @@ public class TestGeographicLocations {
         });
        
     }
+
+    @Test
+    @DisplayName("gilberte: Testing that the find method works with empty values")
+    public void testFindMethodNull() throws Exception {
+        GeographicLocations findTest = new GeographicLocations(3959.0, "vincenty");
+        assertThrows(BadRequestException.class, () -> { 
+            findTest.find(null, null, null, null);
+        });
+    }
 }

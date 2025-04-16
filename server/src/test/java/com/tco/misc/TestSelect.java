@@ -49,4 +49,25 @@ public class TestSelect {
         String expected = "SELECT COUNT(*) AS count FROM cities WHERE 1=1 AND (city LIKE \"%Boulder%\" OR city_ascii LIKE \"%Boulder%\" OR admin_name LIKE \"%Boulder%\" OR country LIKE \"%Boulder%\") AND admin_type = \"state\" AND country = \"United States\" ;";
         assertEquals(expected, actual);
     }
+
+    @Test
+    @DisplayName("gilberte testing matchExtended method with null values") 
+    public void testMatchExtendedNull() {
+        String actual = Select.matchExtended(null, null, null, 1);
+        String expected = "SELECT city,city_ascii,city_alt,lat,lng,country,admin_name,admin_name_ascii,admin_type,capital,population,population_proper  FROM cities WHERE 1=1LIMIT 1 ;";
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("gilberte testing matchExtended method with match, type, where, and limit") 
+    public void testMatchExtendedAll() {
+        String actual = Select.matchExtended("New", "other", "United States", 5);
+        String expected = "SELECT city,city_ascii,city_alt,lat,lng,country,admin_name,admin_name_ascii,admin_type,capital,population,population_proper " +
+                      " FROM cities WHERE 1=1" +
+                      " AND (city LIKE \"%New%\" OR city_ascii LIKE \"%New%\" OR admin_name LIKE \"%New%\" OR country LIKE \"%New%\")" +
+                      " AND admin_type = \"other\"" +
+                      " AND country = \"United States\"" +
+                      "LIMIT 5 ;";
+        assertEquals(expected, actual);
+    }
 }

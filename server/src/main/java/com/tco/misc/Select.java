@@ -35,6 +35,22 @@ public class Select {
         return statement(where, COLUMNS + " ", "LIMIT " + limit);
     }
 
+    public static String matchExtended(String match, String type, String where, int limit){
+        StringBuilder whereEquals = new StringBuilder(" WHERE 1=1");
+
+        if (match != null && !match.isEmpty()) {
+            whereEquals.append(" AND (city LIKE \"%" + match + "%\" OR city_ascii LIKE \"%" + match + "%\" OR admin_name LIKE \"%" + match + "%\" OR country LIKE \"%" + match + "%\")");
+        }
+        if (type != null && !type.isEmpty()) {
+            whereEquals.append(" AND admin_type = \"" + type + "\"");
+        }
+        if (where != null && !where.isEmpty()) {
+            whereEquals.append(" AND country = \"" + where + "\"");
+        }
+
+        return statement(whereEquals.toString(), COLUMNS + " ", "LIMIT " + limit);
+    }
+
     static String statement(String where, String data, String limit) {
         return "SELECT "
               + data

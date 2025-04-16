@@ -17,8 +17,13 @@ public class GeographicLocations {
         this.formula = formula;
     }
     
-    public Places find(String match, String type, String where, Integer limit) {
-        return new Places();
+    public Places find(String match, String type, String where, Integer limit) throws BadRequestException{
+        try{
+            String sql = Select.matchExtended(match, type, where, limit);
+            return Database.places(sql, limit);
+        } catch (Exception e){
+            throw new BadRequestException();
+        }
     }
 
     // added the throws BadRequestExpetion so the try block can be closed
