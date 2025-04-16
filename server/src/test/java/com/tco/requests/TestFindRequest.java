@@ -61,4 +61,23 @@ public class TestFindRequest {
             fail("Exception occurred during test: " + e.getMessage());
         }
     }
+
+    @Test
+    @DisplayName("edwardd Test BuildResponse with zero limit")
+    public void testBuildResponseWithZeroLimit() throws BadRequestException {
+        findRequest = new FindRequest("Denver", type, where, 0, null, new Places());
+        
+        try {
+            findRequest.buildResponse();
+
+            java.lang.reflect.Field placesField = FindRequest.class.getDeclaredField("places");
+            placesField.setAccessible(true);
+            Places placesValue = (Places) placesField.get(findRequest);
+            
+            assertTrue(placesValue.isEmpty(), 
+                "Places should be empty when limit is zero");
+        } catch (Exception e) {
+            fail("Exception occurred during test: " + e.getMessage());
+        }
+    }
 }
