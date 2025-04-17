@@ -52,6 +52,56 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "gilberte: tour test required properties",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "c2313ec1-ed68-4a72-98f0-75f29a806a74",
+						"exec": [
+							"pm.test(\"All required properties are present\", function() {",
+							"    const responseJson = pm.response.json();",
+							"    pm.expect(responseJson).to.have.property(\"requestType\");",
+							"    pm.expect(responseJson).to.have.property(\"earthRadius\");",
+							"    pm.expect(responseJson).to.have.property(\"response\");",
+							"    pm.expect(responseJson).to.have.property(\"places\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "14bad5bf-3039-4633-aa4b-5eb90e4e1171",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\": \"tour\",\n  \"earthRadius\": 3785,\n  \"response\": 0.8,\n  \"places\": [\n    {\"name\": \"Bellfield Brewery\",\"municipality\": \"Edinburgh\",\"region\": \"Europe\",\"country\": \"United Kingdom\",\"latitude\": \"55.957262\",\"longitude\": \"-3.157651\"},\n    {\"name\": \"The Black Forge Inn\",\"municipality\": \"Dublin\",\"region\": \"Europe\",\"country\": \"Ireland\",\"latitude\": \"53.3241666667\",\"longitude\": \"-6.3263888889\"},\n    {\"name\": \"Kyoto Beer Lab\",\"municipality\": \"Shimogyo Ward\",\"region\": \"Asia\",\"country\": \"Japan\",\"latitude\": \"34.99088\",\"longitude\": \"135.76565\"},\n    {\"name\": \"Riel Brewing\",\"municipality\": \"Phnom Penh\",\"region\": \"Asia\",\"country\": \"Cambodia\",\"latitude\": \"11.545123\",\"longitude\": \"104.879979\"},\n    {\"name\": \"Honingklip Brewery\",\"municipality\": \"Bot River\",\"region\": \"Africa\",\"country\": \"South Africa\",\"latitude\": \"-34.284801\",\"longitude\": \"19.148828\"},\n    {\"name\": \"Zambian Breweries Malting Plant\",\"municipality\": \"Lusaka\",\"region\": \"Africa\",\"country\": \"Zambia\",\"latitude\": \"-15.498128\",\"longitude\": \"28.383851\"},\n    {\"name\": \"Brewery Immiaq\",\"municipality\": \"Ilulissat\",\"region\": \"North America\",\"country\": \"Greenland\",\"latitude\": \"69.21998\",\"longitude\": \"-51.09913\"},\n    {\"name\": \"Big Rock Brewery\",\"municipality\": \"Vancouver\",\"region\": \"North America\",\"country\": \"Canada\",\"latitude\": \"49.2672693\",\"longitude\": \"-123.1112155\"}\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
