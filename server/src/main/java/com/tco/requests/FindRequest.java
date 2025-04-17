@@ -42,7 +42,12 @@ public class FindRequest extends Request {
     if (limit == null) {
         limit = 50;
     }
-    
+    if(found == null){
+        found = 0;
+    }
+    if(match == null){
+        throw new BadRequestException();
+    }
     try {
         Double radius = (this.earthRadius != null) ? this.earthRadius : 6371.0;
         String calcFormula = (this.formula != null) ? this.formula : "vincenty";
@@ -68,6 +73,7 @@ public class FindRequest extends Request {
             places = locations.find(match, typeStr, whereStr, limit);
         }
     } catch (Exception e) {
+        e.printStackTrace();
         throw new BadRequestException();
     }
 }

@@ -28,17 +28,24 @@ public class GeographicLocations {
 
     // added the throws BadRequestExpetion so the try block can be closed
     public int found(String match, String type, String where) throws BadRequestException{
+        if(match == null){
+            throw new BadRequestException();
+        }
         try {
             String sql = Select.foundExtended(match, type, where);
             return Database.found(sql);
         }
         catch (Exception e) {
+
+        e.printStackTrace();
             throw new BadRequestException();
         }
     }
 
     public Places near(Place place, Double distance, Double earthRadius, String formula, Integer limit) throws BadRequestException {
-
+        if (distance == null || distance < 0) {
+            throw new BadRequestException();
+        }
         double lat = place.latRadians();
         double lon = place.lonRadians();
 
