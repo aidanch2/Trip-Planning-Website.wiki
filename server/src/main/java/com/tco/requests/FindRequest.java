@@ -73,7 +73,6 @@ public class FindRequest extends Request {
             places = locations.find(match, typeStr, whereStr, limit);
         }
     } catch (Exception e) {
-        e.printStackTrace();
         throw new BadRequestException();
     }
 }
