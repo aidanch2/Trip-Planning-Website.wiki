@@ -36,8 +36,6 @@ public class GeographicLocations {
             return Database.found(sql);
         }
         catch (Exception e) {
-
-        e.printStackTrace();
             throw new BadRequestException();
         }
     }
