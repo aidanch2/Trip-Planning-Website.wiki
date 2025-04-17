@@ -39,12 +39,17 @@ public class TestConfigRequest {
     public void testFeatures3(){
         assertTrue(conf.validFeature("tour"));
     }
+    @Test
+    @DisplayName("aidanch2: Features includes \"find\"")
+    public void testFeatures4(){
+        assertTrue(conf.validFeature("find"));
+    }
 
 
     @Test
     @DisplayName("base: Features list is expected length")
     public void testFeaturesLength(){
-        assertEquals(conf.getFeatures().size(), 3);
+        assertEquals(conf.getFeatures().size(), 4);
     }
 
     /*
