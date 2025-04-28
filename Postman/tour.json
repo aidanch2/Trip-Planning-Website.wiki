@@ -102,6 +102,52 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "adelleva: tour test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "82d69fc1-1d66-45e3-b78e-c8f4b7a262ad",
+						"exec": [
+							"pm.test(\"Response is HTTP400 status\", () => {",
+							"    pm.response.to.have.status(400);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "09a7fdb2-5cbf-43c6-90df-2dc14a95cba4",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"requestType\": \"tour\",\n\t\"response\": 0.02,\n\t\"places\": [\n\t\t{\n\t\t\t\"name\": \"Salt Road Brewing\",\n\t\t\t\"latitude\": \"40.588032\",\n\t\t\t\"longitude\": \"-105.075317\",\n\t\t\t\"municipality\": \"Fort Collins\",\n\t\t\t\"region\": \"Colorado\",\n\t\t\t\"country\": \"United States of America\"\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Old Bisbee Brewing Company\",\n      \"latitude\": \"31.442938\",\n      \"longitude\": \"-109.913564\",\n      \"municipality\": \"Bisbee\",\n      \"region\": \"Arizona\",\n      \"country\": \"United States of America\"\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Auburn Alehouse\",\n\t\t\t\"latitude\": \"38.89547\",\n\t\t\t\"longitude\": \"-121.07846\",\n\t\t\t\"municipality\": \"Alehouse\",\n\t\t\t\"region\": \"California\",\n\t\t\t\"country\": \"United States of America\"\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Parallel 45 Brewing\",\n      \"latitude\": \"44.85139\",\n      \"longitude\": \"-123.18639\",\n      \"municipality\": \"Independence\",\n      \"region\": \"Oregon\",\n      \"country\": \"United States of America\"\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Gem State Brewing\",\n\t\t\t\"latitude\": \"43.694947\",\n\t\t\t\"longitude\": \"-116.350420\",\n\t\t\t\"municipality\": \"Eagle\",\n\t\t\t\"region\": \"Idaho\",\n\t\t\t\"country\": \"United States of America\"\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Wind River Brewing Company\",\n      \"latitude\": \"42.866619\",\n      \"longitude\": \"-109.876610\",\n      \"municipality\": \"Pinedale\",\n      \"region\": \"Wyoming\",\n      \"country\": \"United States of America\"\n\t\t},\n\t\t{\n\t\t\t \"name\": \"Garage Project\",\n       \"latitude\": \"-41.29452\",\n       \"longitude\": \"174.77309\",\n       \"municipality\": \"Aro Valley\",\n       \"region\": \"Wellington\",\n       \"country\": \"New Zealand\"\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Turtle Lake Brewing Company\",\n      \"latitude\": \"21.059085\",\n      \"longitude\": \"105.818348\",\n      \"municipality\": \"Tayho\",\n      \"region\": \"Hanoi\",\n      \"country\": \"Vietnam\"\n\t\t}\n\t]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
