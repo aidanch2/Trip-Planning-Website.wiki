@@ -10,7 +10,6 @@ public class People extends ArrayList<Person> {
     add(person2());
     add(person3());
     add(person4());
-    add(person5());
   }
 
   Person person1() {
@@ -46,15 +45,6 @@ public class People extends ArrayList<Person> {
     final String netid = "edwardd";
     final String hometown = "Highlands Ranch";
     final String bio = "I'm a senior at Colorado State University pursuing a bachelor's degree in Computer Science with a concentration in Artificial Intelligence and Machine Learning, along with a minor in Mathematics (Graduating May 2025). I'm passionate about solving complex problems, designing efficient algorithms, and being part of a new frontier in Computer Science. Outside of ML and CS hobby projects, I like to make music, go to the gym, and travel.";
-
-    return new Person(name, netid, hometown, bio);
-  }
-
-  Person person5() {
-    final String name = "Lauren Allen";
-    final String netid = "laurena0";
-    final String hometown = "Alamosa";
-    final String bio = "My name is Lauren Allen. I am a senior at Colorado State University with a Major in Computer Science and focus on AI an Machine Learning. I like python, but I'm stronger in Java. Outside of school I'm building a house by hand, trying not to freeze, and working full-time. You can find me most easily 9pm to 9am";
 
     return new Person(name, netid, hometown, bio);
   }

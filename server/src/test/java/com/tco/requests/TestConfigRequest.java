@@ -78,7 +78,7 @@ public class TestConfigRequest {
     @Test
     @DisplayName("base: People list is expected length")
     public void testPeopleLength(){
-        assertEquals(conf.getPeople().size(), 5);
+        assertEquals(conf.getPeople().size(), 4);
     }
     
 
