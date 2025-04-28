@@ -125,7 +125,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"requestType\": \"find\",\n    \"match\": \"Pristina\",\n    \"limit\": 1\n}",
+					"raw": "{\n  \"requestType\"    : \"Find\",\n  \"place\"          : {\"latitude\":\"42.66\", \"longitude\":\"21.16\"},\n  \"distance\"       : 5,\n  \"limit\"          : 1,\n  \"places\"         : [{\"id\": \"1833688345\",\n                       \"name\":\"Pristina\", \n                       \"municipality\": \"Pristina\",\n                       \"region\": \"Europe\",\n                       \"country\": \"Kosovo\",\n                       \"latitude\": \"42.66\", \n                       \"longitude\": \"21.16\"\n                       }],\n  \"distances\"      : [1]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
