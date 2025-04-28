@@ -98,6 +98,52 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "adelleva: find test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "2e4bf7a7-d83c-4f92-be42-828dc43ff8c7",
+						"exec": [
+							"pm.test(\"Response is HTTP400 status\", () => {",
+							"    pm.response.to.have.status(400);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "514debd0-9d51-4a2e-b34d-7eb32db7b135",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requestType\"    : \"Find\",\n  \"place\"          : {\"latitude\":\"42.66\", \"longitude\":\"21.16\"},\n  \"distance\"       : 5,\n  \"limit\"          : 1,\n  \"places\"         : [{\"id\": \"1833688345\",\n                       \"name\":\"Pristina\", \n                       \"municipality\": \"Pristina\",\n                       \"region\": \"Europe\",\n                       \"country\": \"Kosovo\",\n                       \"latitude\": \"42.66\", \n                       \"longitude\": \"21.16\"\n                       }],\n  \"distances\"      : [1]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
