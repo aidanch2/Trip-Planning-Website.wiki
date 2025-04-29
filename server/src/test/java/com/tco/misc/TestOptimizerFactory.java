@@ -24,7 +24,7 @@ public class TestOptimizerFactory {
     @Test
     @DisplayName("adelleva: Testing optimizer with a nullified value")
     public void testNullResponse() {
-        TourOptimizer optimizer = factory.get(places, earthRadius, formula, null);
+        TourOptimizer optimizer = OptimizerFactory.get(places, earthRadius, formula, null);
         assertNotNull(optimizer);
         assertTrue(optimizer instanceof NoOptimizer);
     }
@@ -32,7 +32,7 @@ public class TestOptimizerFactory {
     @Test
     @DisplayName("adelleva: Testing optimizer with a negative value")
     public void testNegativeResponse() {
-        TourOptimizer optimizer = factory.get(places, earthRadius, formula, -1.0);
+        TourOptimizer optimizer = OptimizerFactory.get(places, earthRadius, formula, -1.0);
         assertNotNull(optimizer);
         assertTrue(optimizer instanceof NoOptimizer);
     }
@@ -41,7 +41,7 @@ public class TestOptimizerFactory {
     @DisplayName("adelleva: Testing optimizer with a positive value")
     public void testPositiveResponse() {
         Double response = 100.0;
-        TourOptimizer optimizer = factory.get(places, earthRadius, formula, response);
+        TourOptimizer optimizer = OptimizerFactory.get(places, earthRadius, formula, response);
         assertNotNull(optimizer);
         assertTrue(optimizer instanceof OneOptimizer);
     }
