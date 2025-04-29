@@ -4,6 +4,10 @@ import com.tco.requests.Place;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
+import org.mockito.Mockito;
+import java.sql.Connection;
+import java.sql.Statement;
+import java.sql.ResultSet;
 public class TestDatabase {
 
 
@@ -16,65 +20,53 @@ public class TestDatabase {
             fail("the class com.tco.misc.Database doesent exist");
         }
     }
-
     @Test
-    @DisplayName("gilberte testing Found New York")
-    public void testFoundNewYork() throws Exception {
-        String sql = "SELECT COUNT(*) AS count FROM cities WHERE city = 'New York' AND country = 'United States'";
+    @DisplayName("gilberte testing count returns 1")
 
-        Integer count = Database.found(sql);
+    public void testCountOneResult() throws Exception {
+        ResultSet results = Mockito.mock(ResultSet.class);
 
-        assertTrue(count >= 1, "At least one city named'New York' in the United States should be found");
+        Mockito.when(results.next()).thenReturn(true);
+        Mockito.when(results.getInt("count")).thenReturn(1);
+
+    
+        Integer count = Database.count(results);
+        assertEquals(1, count, "Count should be 1");
+
     }
 
     @Test
-    @DisplayName("gilberte testing Found with a city that does not exist")
-    public void testFoundCityDNE() throws Exception {
+    @DisplayName("gilberte testing count with empty")
+    public void testCountEmpty() throws Exception {
+        ResultSet results = Mockito.mock(ResultSet.class);
 
-        String sql = "SELECT COUNT(*) AS count FROM cities WHERE city = 'XYZ'";
+        Mockito.when(results.next()).thenReturn(false);
 
-        Integer count = Database.found(sql);
-        assertEquals(0, count, "The count should be 0.");
+        Exception e = assertThrows(Exception.class, () -> Database.count(results));
+        assertEquals("No count results in found query.", e.getMessage());
+
     }
 
     @Test
-    @DisplayName("gilberte testing Places with Dublin, Ireland")
-    public void testPlacesDublin() throws Exception {
+    @DisplayName("gilberte test convertQueryToPlaces() ")
+    public void testConvertQueryToPlaces() throws Exception {
+        ResultSet results = Mockito.mock(ResultSet.class);
 
-        String sql = "SELECT * FROM cities WHERE city = 'Dublin' AND country = 'Ireland' LIMIT 1";
-        Integer limit = 1;
+        Mockito.when(results.next()).thenReturn(true).thenReturn(false);
+        Mockito.when(results.getString("city")).thenReturn("Dublin");
+        Mockito.when(results.getString("country")).thenReturn("Ireland");
+        Mockito.when(results.getString("lat")).thenReturn("53.35");
+        Mockito.when(results.getString("lng")).thenReturn("-6.2603");
 
-        Places places = Database.places(sql, limit);
+        String columns = "city,city_ascii,city_alt,lat,lng,country,admin_name,admin_name_ascii,admin_type,capital,population,population_proper";
+        Places places = Database.convertQueryResultsToPlaces(results, columns);
 
-        assertEquals(1, places.size(), "There should be one result for Dublin, Ireland");
-        
-    }
-    @Test
-    @DisplayName("gilberte testing Places query")
-    public void testPlacesQuery() throws Exception {
-        String sql = "SELECT * FROM cities WHERE city = 'Dublin' AND country = 'Ireland' LIMIT 1";
-        Integer limit = 1;
-
-        Places places = Database.places(sql, limit);
-
+        assertEquals(1, places.size(), "Should return one place");
         Place place = places.get(0);
         assertEquals("Dublin", place.get("city"));
         assertEquals("Ireland", place.get("country"));
-        assertEquals("53.35", place.get("lat")); 
-        assertEquals("-6.2603", place.get("lng")); 
+        assertEquals("53.35", place.get("lat"));
+        assertEquals("-6.2603", place.get("lng"));
+        assertEquals("1", place.get("index"));
     }
-
-    @Test
-    @DisplayName("gilberte testing Places empty")
-    public void testPlacesempty() throws Exception {
-
-        String sql = "SELECT * FROM cities WHERE city = ' 'LIMIT 1";
-        Integer limit = 1;
-
-        Places places = Database.places(sql, limit);
-
-        assertTrue(places.isEmpty(), "places should be empty.");
-        
-    }
-
 }

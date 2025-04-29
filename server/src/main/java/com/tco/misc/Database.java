@@ -30,7 +30,7 @@ import com.tco.requests.Place;
         }
     }
 
-    private static Integer count(ResultSet results) throws Exception {
+    static Integer count(ResultSet results) throws Exception {
         if (results.next()) {
             return results.getInt("count");
         }
@@ -55,7 +55,7 @@ import com.tco.requests.Place;
     }
 
 
-    private static Places convertQueryResultsToPlaces(ResultSet results, String columns)
+    static Places convertQueryResultsToPlaces(ResultSet results, String columns)
           throws Exception {
         int count = 0;
         String[] cols = columns.split(",");
