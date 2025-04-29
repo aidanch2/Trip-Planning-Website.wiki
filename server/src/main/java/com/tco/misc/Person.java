@@ -8,7 +8,7 @@ public class Person {
     String hometown;
     String biography;
 
-    private Person(){}  // prevent use of default constructor
+
 
     public Person(String name, String netid, String hometown, String biography){
         this.name = name;
