@@ -61,4 +61,16 @@ public class TestGeographicLocations {
             findTest.find(null, null, null, null);
         });
     }
+
+    @Test
+    @DisplayName("adelleva: Testing distances method with no places")
+    public void testEmptyPlacesDistances() throws BadRequestException {
+        GeographicLocations newLocation = new GeographicLocations(3959.0, "vincenty");
+        Place denver = new Place("39.7392", "-104.9903");
+        Places emptyPlaces = new Places();
+
+        Distances distances = newLocation.distances(denver, emptyPlaces);
+        assertEquals(0, distances.size(), "Places list is empty.");
+    }
+
 }
