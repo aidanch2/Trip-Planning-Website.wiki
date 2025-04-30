@@ -11,6 +11,8 @@ public class FindRequest extends Request {
     private Places places;
     private Double earthRadius;
     private String formula;
+    private static final int DEFAULT_LIMIT = 50;
+    private static final double DEFAULT_EARTH_RADIUS = 6371.0;
 
     public FindRequest(String match, List<String> type, List<String> where, Integer limit, Integer found, Places places){
         this.match = match;
@@ -40,7 +42,7 @@ public class FindRequest extends Request {
     }
     
     if (limit == null) {
-        limit = 50;
+        limit = DEFAULT_LIMIT;
     }
     if(found == null){
         found = 0;
@@ -49,7 +51,7 @@ public class FindRequest extends Request {
         throw new BadRequestException();
     }
     try {
-        Double radius = (this.earthRadius != null) ? this.earthRadius : 6371.0;
+        Double radius = (this.earthRadius != null) ? this.earthRadius : DEFAULT_EARTH_RADIUS;
         String calcFormula = (this.formula != null) ? this.formula : "vincenty";
         
         com.tco.misc.GeographicLocations locations = new com.tco.misc.GeographicLocations(
