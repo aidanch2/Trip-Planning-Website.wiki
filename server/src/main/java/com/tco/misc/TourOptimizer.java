@@ -99,6 +99,7 @@ public abstract class TourOptimizer {
         return (System.currentTimeMillis() - startTime) < timeLimit;
     }
 
-    public void improve() {
+    public Places improve() {
+        return places;
     }
 }
