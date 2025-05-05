@@ -88,19 +88,5 @@ public class TwoOptimizer extends TourOptimizer {
         }
     }
 
-    //this method was created by emma
-    private long[][] createDistanceMatrix(DistanceCalculator calculator, int n) {
-        long[][] distanceMatrix = new long[n][n];
-        for(int i = 0; i < n; i++){
-            for(int j = 0; j < n; j++){
-                if(i == j){
-                    distanceMatrix[i][j] = 0;
-                } else {
-                    distanceMatrix[i][j] = calculator.between(places.get(i), places.get(j), earthRadius); 
-                }
-            }
-        }
-        return distanceMatrix;
-    }
 
 }
