@@ -79,7 +79,7 @@ public abstract class TourOptimizer {
     }
 
     //helper method for creating the distance matrix
-    private long[][] createDistanceMatrix(DistanceCalculator calculator, int n) {
+    protected long[][] createDistanceMatrix(DistanceCalculator calculator, int n) {
         long[][] distanceMatrix = new long[n][n];
         for(int i = 0; i < n; i++){
             for(int j = 0; j < n; j++){
