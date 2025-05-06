@@ -34,7 +34,7 @@ public class TourRequest extends Request {
     public void buildResponse() throws BadRequestException {
         TourOptimizer optimizer = OptimizerFactory.get(places, earthRadius, formula, response);
         places = optimizer.construct();
-
+        places = optimizer.improve();
         log.info("buildResponse -> {}", this); // used to avoid print statements
     }
 }

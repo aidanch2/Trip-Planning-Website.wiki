@@ -10,7 +10,10 @@
  * cumulative total, don't hesitate to put inside
  * your innermost loop for best results.
  */
-
+import java.io.FileNotFoundException;
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.Collections;
 class DynamicMemoryUsage {
 
 	private static Runtime rt = Runtime.getRuntime();
