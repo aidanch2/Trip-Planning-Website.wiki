@@ -3,12 +3,12 @@ import com.tco.misc.BadRequestException;
 import java.util.List;
 
 public class FindRequest extends Request {
-    private String match;
-    private List<String> type;
-    private List<String> where;
-    private Integer limit;
-    private Integer found;
-    private Places places;
+    public String match;
+    public List<String> type;
+    public List<String> where;
+    public Integer limit;
+    public Integer found;
+    public Places places;
     private Double earthRadius;
     private String formula;
     private static final int DEFAULT_LIMIT = 50;

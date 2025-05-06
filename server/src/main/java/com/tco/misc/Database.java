@@ -12,7 +12,7 @@ import com.tco.requests.Place;
  class Database {
 
 
-    private final static String COLUMNS = "city,city_ascii,city_alt,lat,lng,country,admin_name,admin_name_ascii,admin_type,capital,population,population_proper";
+     final static String COLUMNS = "city,city_ascii,city_alt,lat,lng,country,admin_name,admin_name_ascii,admin_type,capital,population,population_proper";
 
     
     static Integer found(String sql) throws Exception {
@@ -48,6 +48,7 @@ import com.tco.requests.Place;
               Statement query = conn.createStatement();
               ResultSet results = query.executeQuery(sql)
         ) {
+
             return convertQueryResultsToPlaces(results, COLUMNS);
         } catch (Exception e) {
             throw e;
@@ -65,6 +66,15 @@ import com.tco.requests.Place;
             for (String col : cols) {
                 place.put(col, results.getString(col));
             }
+            place.put("name", place.get("city")); 
+            place.put("latitude", place.get("lat"));
+            place.put("longitude", place.get("lng"));
+            place.put("municipality", place.get("city")); 
+            place.put("region", place.get("admin_name")); 
+            place.put("country", place.get("country")); 
+            place.put("population", place.get("population_proper")); 
+            place.put("timezone", place.get("timezone")); 
+            place.put("regionType", place.get("admin_type")); 
             place.put("index", String.format("%d", ++count));
             places.add(place);
         }
