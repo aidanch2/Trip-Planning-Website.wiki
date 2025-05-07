@@ -14,7 +14,7 @@ public class OptimizerFactory {
         if(n <= 402){return 200;}
         if(n <= 502){return 300;}
         if(n <= 800){return 1000;}
-        return 200;
+        return 2000;
     }
 
     public static int twoOptTime(int n){
@@ -60,11 +60,8 @@ public class OptimizerFactory {
             optimizer = new TwoOptimizer(places, earthRadius, formula, response);
         } else if(one <= response){
             optimizer = new OneOptimizer(places, earthRadius, formula, response);
-        } else {
         }
 
-        
-        // add other optimizers as they get added
         return optimizer;
     }
 }

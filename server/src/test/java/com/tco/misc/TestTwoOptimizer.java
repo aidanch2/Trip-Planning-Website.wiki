@@ -74,11 +74,45 @@ public void testTwoOptimizer(){
 
 
 }
+
+@Test
+@DisplayName("aidanch2: tests improvetMethod")
+public void testImproveWithThreePlaces() {
+    Places places = new Places();
+    places.add(new Place("0", "0"));
+    places.add(new Place("0", "1"));
+    places.add(new Place("1", "0"));
+
+    TwoOptimizer optimizer = new TwoOptimizer(places, 6371, "vincenty", 1.0);
+    Places improved = optimizer.improve();
+
+    assertEquals(places.size(), improved.size());
+    assertTrue(improved.containsAll(places));
 }
 
 
+@Test
+@DisplayName("aidanch2: tests improvementMethod")
+public void testImprovementReturnsFalse() {
+    TwoOptimizer optimizer = new TwoOptimizer(new Places(), 6371, "vincenty", 1.0);
+    optimizer.distanceMatrix = new long[][] { {0, 2, 4}, {2, 0, 3}, {4, 3, 0} };
+    int[] route = {0, 1, 2, 0};
+
+    boolean result = optimizer.improvement(route, 0, 1);
+    assertFalse(result);
+}
+
+@Test
+@DisplayName("aidanch2: tests swapMethod")
+public void testSwapMiddleSegment() {
+    int[] route = {0, 1, 2, 3, 4, 0};
+    TwoOptimizer optimizer = new TwoOptimizer(new Places(), 6371, "vincenty", 1.0);
+    
+    optimizer.swap(route, 1, 3);
+    assertArrayEquals(new int[]{0, 3, 2, 1, 4, 0}, route);
+}
 
 
-
+}
 
 
