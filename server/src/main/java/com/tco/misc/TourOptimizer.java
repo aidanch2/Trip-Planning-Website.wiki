@@ -75,7 +75,8 @@ public abstract class TourOptimizer {
             result.add(places.get(bestTour[i]));
             
         }
-        return result;
+        this.places = result;
+        return improve();
     }
 
     //helper method for creating the distance matrix
