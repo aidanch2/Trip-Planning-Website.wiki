@@ -56,4 +56,34 @@ public class TestNearRequest {
         String actualMessage = exception.getMessage();
         assertTrue(actualMessage.contains(expectedMessage));
     }
+
+    @Test
+    @DisplayName("edwardd: Test buildResponse with null earthRadius parameter")
+    public void testBuildResponseNullEarthRadius() {
+        NearRequest request = new NearRequest(testPlace, testDistance, null, testFormula, testLimit, testPlaces, testDistances);
+        
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            request.buildResponse();
+        });
+        
+        String expectedMessage = "Required parameters missing for near request";
+        String actualMessage = exception.getMessage();
+        assertTrue(actualMessage.contains(expectedMessage));
+    }
+
+    @Test
+    @DisplayName("edwardd: Test buildResponse with null limit parameter")
+    public void testBuildResponseNullLimit() {
+        NearRequest request = new NearRequest(testPlace, testDistance, testEarthRadius, testFormula, null, testPlaces, testDistances);
+        
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            request.buildResponse();
+        });
+        
+        String expectedMessage = "Required parameters missing for near request";
+        String actualMessage = exception.getMessage();
+        assertTrue(actualMessage.contains(expectedMessage));
+    }
+
+    
 }
