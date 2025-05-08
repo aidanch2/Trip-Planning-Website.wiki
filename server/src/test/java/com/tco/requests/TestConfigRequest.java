@@ -45,11 +45,17 @@ public class TestConfigRequest {
         assertTrue(conf.validFeature("find"));
     }
 
+    @Test
+    @DisplayName("gilberte: Features includes \"near\"")
+    public void testFeatures5(){
+        assertTrue(conf.validFeature("near"));
+    }
+
 
     @Test
     @DisplayName("base: Features list is expected length")
     public void testFeaturesLength(){
-        assertEquals(conf.getFeatures().size(), 4);
+        assertEquals(conf.getFeatures().size(), 5);
     }
 
     /*
