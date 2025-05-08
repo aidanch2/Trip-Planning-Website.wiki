@@ -32,19 +32,21 @@ public class OptimizerFactory {
     }
 
     public static int threeOptTime(int n){
+        if (n > 100) {
+            return 2000;
+        }
         if(n <= 10){return 40;}
         if(n <= 15){return 40;}
         if(n <= 20){return 60;}
         if(n <= 25){return 200;}
         if(n <= 30){return 250;}
-        if(n <= 35){return 300;}
-        if(n <= 40){return 1000;}
+        if(n <= 35){return 1000;}
         return 2000;
     }
 
 
     public static TourOptimizer get(Places places, Double earthRadius, String formula, Double response) {
-        TourOptimizer optimizer = new NoOptimizer(places, earthRadius, formula, 0.0);; 
+        TourOptimizer optimizer = new NoOptimizer(places, earthRadius, formula, 0.0);
         int n = places.size();
         double one = oneOptTime(n)/1000;
         double two = twoOptTime(n)/1000;

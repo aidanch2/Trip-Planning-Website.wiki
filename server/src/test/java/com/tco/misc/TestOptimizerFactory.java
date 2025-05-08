@@ -21,6 +21,14 @@ public class TestOptimizerFactory {
         formula = "vincenty";
     }
 
+    public Places createPlaces(int size) {
+        Places places = new Places();
+        for (int i = 0; i < size; i++) {
+            places.add(null); // dummy data
+        }
+        return places;
+    }
+
     @Test
     @DisplayName("adelleva: Testing optimizer with a nullified value")
     public void testNullResponse() {
@@ -28,6 +36,42 @@ public class TestOptimizerFactory {
         assertNotNull(optimizer);
         assertTrue(optimizer instanceof NoOptimizer);
     }
+
+    @Test
+    @DisplayName("aidanch2: testing NoOpt Choice")
+    public void testNoOptimizerWhenTooManyPlaces() {
+        Places places = createPlaces(801);
+        TourOptimizer optimizer = OptimizerFactory.get(places, 3959.0, "vincenty", 1.0);
+        assertTrue(optimizer instanceof NoOptimizer, "Expected NoOptimizer for n > 800");
+    }
+
+    @Test
+    @DisplayName("aidanch2: testing OneOpt Choice")
+    public void testOneOptChoice() {
+        Places places = createPlaces(650);
+        TourOptimizer optimizer = OptimizerFactory.get(places, 3959.0, "vincenty", 1.0);
+        assertTrue(optimizer instanceof OneOptimizer, "Expected OneOptimizer for n = 650");
+    }
+
+
+    @Test
+    @DisplayName("aidanch2: testing twoOpt Choice")
+    public void testtwoOptChoice() {
+        Places places = createPlaces(400);
+        TourOptimizer optimizer = OptimizerFactory.get(places, 3959.0, "vincenty", 1.0);
+        assertTrue(optimizer instanceof TwoOptimizer, "Expected TwoOptimizer for n = 400");
+    }
+
+    @Test
+    @DisplayName("aidanch2: testing ThreeOpt Choice")
+    public void testThreeOptChoice() {
+        Places places = createPlaces(30);
+        TourOptimizer optimizer = OptimizerFactory.get(places, 3959.0, "vincenty", 1.0);
+        assertTrue(optimizer instanceof ThreeOptimizer, "Expected ThreeOptimizer for n = 30");
+    }
+
+
+
 
 //the response value should not be above 1.0 or below 0.0 i tried to add code to throw an error instead but apparently everything gets messed up
 
