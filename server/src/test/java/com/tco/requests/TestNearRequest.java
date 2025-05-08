@@ -101,4 +101,18 @@ public class TestNearRequest {
         }, "Expected buildResponse to throw a BadRequestException");
     }
 
+    @Test
+    @DisplayName("edwardd: Test NearRequest with null distance parameter")
+    public void testBuildResponseNullDistance() {
+        NearRequest request = new NearRequest(testPlace, null, testEarthRadius, testFormula, testLimit, null, null);
+        
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            request.buildResponse();
+        });
+        
+        String expectedMessage = "Required parameters missing for near request";
+        String actualMessage = exception.getMessage();
+        assertTrue(actualMessage.contains(expectedMessage));
+    }
+
 }
