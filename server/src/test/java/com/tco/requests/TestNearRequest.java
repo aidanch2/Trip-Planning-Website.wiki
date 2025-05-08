@@ -3,6 +3,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
+import com.tco.misc.BadRequestException;
+
 public class TestNearRequest {
 
 
@@ -40,5 +42,18 @@ public class TestNearRequest {
         NearRequest request = new NearRequest(testPlace, testDistance, testEarthRadius, testFormula, testLimit, testPlaces, testDistances);
         assertNotNull(request);
     }
-    
+
+    @Test
+    @DisplayName("edwardd: buildResponse with null place parameter")
+    public void testBuildResponseNullPlace() {
+        NearRequest request = new NearRequest(null, testDistance, testEarthRadius, testFormula, testLimit, testPlaces, testDistances);
+        
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            request.buildResponse();
+        });
+        
+        String expectedMessage = "Required parameters missing for near request";
+        String actualMessage = exception.getMessage();
+        assertTrue(actualMessage.contains(expectedMessage));
+    }
 }
