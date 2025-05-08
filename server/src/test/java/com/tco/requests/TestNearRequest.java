@@ -91,14 +91,12 @@ public class TestNearRequest {
     @Test
     @DisplayName("edwardd: Test buildResponse behavior with expected BadRequestException")
     public void testBuildResponseBehavior() {
-        // Create a NearRequest
         NearRequest request = new NearRequest(testPlace, testDistance, testEarthRadius, 
                                              testFormula, testLimit, null, null);
         
-        // Assert that a BadRequestException is thrown, with no specific message validation
-        assertThrows(BadRequestException.class, () -> {
+        assertThrows(IllegalArgumentException.class, () -> {
             request.buildResponse();
-        }, "Expected buildResponse to throw a BadRequestException");
+        }, "Expected buildResponse to throw a IllegalArgumentException");
     }
 
     @Test
